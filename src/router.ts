@@ -22,3 +22,8 @@ export function useRoute(): string {
 export function navigate(path: string) {
   window.location.hash = path;
 }
+
+/** Splits "/lesson/k-fk" into ["lesson", "k-fk"]. */
+export function routeParts(path: string): string[] {
+  return path.split('/').filter(Boolean);
+}

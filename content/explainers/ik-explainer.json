@@ -1,0 +1,91 @@
+{
+ "id": "ik-explainer",
+ "title": "Inverse kinematics in one minute",
+ "scenes": [
+  {
+   "id": "s1",
+   "visual": "arm",
+   "props": {
+    "anim": "target"
+   },
+   "durationSec": 6,
+   "caption": "Now the opposite question: here's where the pen must go. Which angles get it there?",
+   "faq": [
+    {
+     "q": "Isn't this just FK backwards?",
+     "a": "Yes, in idea. But FK always has exactly one answer, and IK can have two answers, or none. That's what makes it more interesting."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "visual": "arm",
+   "props": {
+    "anim": "reach"
+   },
+   "durationSec": 8,
+   "caption": "First: can it reach? Only points between $L_1 - L_2$ and $L_1 + L_2$ from the shoulder: the shaded ring.",
+   "narration": "First, can it reach? Only points between L1 minus L2 and L1 plus L2 from the shoulder. That's the shaded ring.",
+   "faq": [
+    {
+     "q": "Why is there a hole in the middle?",
+     "a": "If the forearm is shorter than the upper arm, folding it all the way back still leaves the hand L1 − L2 away from the shoulder. With equal lengths there's no hole."
+    },
+    {
+     "q": "What happens if I ask for a point outside the ring?",
+     "a": "The maths breaks: cos θ2 comes out bigger than 1 or smaller than −1, and cos⁻¹ has no answer. Good IK code checks this first."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "visual": "arm",
+   "props": {
+    "anim": "triangle"
+   },
+   "durationSec": 9,
+   "caption": "Shoulder, elbow and hand make a triangle with three known sides: $L_1$, $L_2$ and $r$. The law of cosines gives the elbow angle.",
+   "narration": "Shoulder, elbow and hand make a triangle with three known sides: L1, L2, and r, the distance to the target. The law of cosines gives the elbow angle.",
+   "faq": [
+    {
+     "q": "What's the law of cosines?",
+     "a": "For any triangle with sides a, b, c and angle C opposite c: c² = a² + b² − 2ab·cos C. It's Pythagoras for triangles without a right angle (when C = 90°, cos C = 0 and you get Pythagoras back)."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "visual": "arm",
+   "props": {
+    "anim": "two-solutions"
+   },
+   "durationSec": 8,
+   "caption": "Two mirror-image answers: elbow up and elbow down. Your robot must pick one, and stick with it.",
+   "faq": [
+    {
+     "q": "Which one should I choose?",
+     "a": "Whichever keeps the arm clear of obstacles and away from its joint limits. For drawing on a table, elbow up usually keeps the arm out of the way of the paper."
+    },
+    {
+     "q": "What if it switches halfway?",
+     "a": "The arm would suddenly swing its elbow across: a big, fast, ugly jump. That's why controllers stay on one solution."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "visual": "arm",
+   "props": {
+    "anim": "ik-square"
+   },
+   "durationSec": 10,
+   "caption": "Solve IK for every point along a square, and the arm draws it. That's Project 1!",
+   "faq": [
+    {
+     "q": "How many points do I need?",
+     "a": "Enough that the arm moves in straight-ish lines between them. Too few and the edges wobble or curve. You'll tune this in Project 1."
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
-import { useRoute } from './router';
+import { lazy, Suspense } from 'react';
+import { routeParts, useRoute } from './router';
 import { useLearner, useSettings, useStore } from './state/store';
 import { useApplyTheme } from './themes/themes';
 import { SaveIndicator } from './components/SaveIndicator';
@@ -8,6 +9,9 @@ import { Home } from './pages/Home';
 import { Onboarding } from './pages/Onboarding';
 import { Settings } from './pages/Settings';
 import { WorkshopPreview } from './pages/WorkshopPreview';
+
+// Lesson pages pull in KaTeX and mathjs, so they load only when a lesson opens.
+const LessonPlayer = lazy(() => import('./pages/LessonPlayer'));
 
 const NAV = [
   { path: '/', label: 'Home' },
@@ -25,8 +29,13 @@ export function App() {
   // Wait until saved data has loaded, so we never show (or save over) a blank state.
   if (!hydrated) return <main className="muted">Loading your workshop…</main>;
 
+  const parts = routeParts(route);
   const page = !learner.onboarded ? (
     <Onboarding />
+  ) : parts[0] === 'lesson' && parts[1] ? (
+    <Suspense fallback={<p className="muted">Loading lesson…</p>}>
+      <LessonPlayer key={parts[1]} lessonId={parts[1]} />
+    </Suspense>
   ) : route === '/settings' ? (
     <Settings />
   ) : route === '/workshop' ? (
@@ -48,7 +57,11 @@ export function App() {
         {learner.onboarded && (
           <nav className="nav" aria-label="Main">
             {NAV.map((n) => (
-              <a key={n.path} href={`#${n.path}`} aria-current={route === n.path ? 'page' : undefined}>
+              <a
+                key={n.path}
+                href={`#${n.path}`}
+                aria-current={route === n.path || (n.path === '/' && parts[0] === 'lesson') ? 'page' : undefined}
+              >
                 {n.label}
               </a>
             ))}

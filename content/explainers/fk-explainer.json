@@ -1,0 +1,111 @@
+{
+ "id": "fk-explainer",
+ "title": "Forward kinematics in one minute",
+ "scenes": [
+  {
+   "id": "s1",
+   "visual": "title",
+   "props": {
+    "title": "From angles to position",
+    "subtitle": "Forward kinematics",
+    "icon": "🦾"
+   },
+   "durationSec": 4,
+   "caption": "A robot arm only knows its joint angles. Let's work out where its hand is.",
+   "faq": [
+    {
+     "q": "What does 'kinematics' mean?",
+     "a": "Kinematics is the geometry of motion: where things are and how they move, without asking which forces cause it. Forces come later (dynamics)."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "visual": "arm",
+   "props": {
+    "anim": "shoulder-sweep"
+   },
+   "durationSec": 7,
+   "caption": "The shoulder motor turns the upper arm. Its angle, **θ1**, is measured from the table.",
+   "faq": [
+    {
+     "q": "Why measure from the table (the x-axis)?",
+     "a": "We need one fixed reference everyone agrees on. The table doesn't move, so it's a good 'zero'."
+    },
+    {
+     "q": "Is θ1 positive going up?",
+     "a": "Yes. Counter-clockwise (lifting the arm up from the right-hand table edge) is positive. That is the usual maths convention."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "visual": "arm",
+   "props": {
+    "anim": "elbow-sweep"
+   },
+   "durationSec": 7,
+   "caption": "The elbow angle **θ2** is measured from the upper arm, not from the table. θ2 = 0 means a straight arm.",
+   "faq": [
+    {
+     "q": "Why not measure θ2 from the table too?",
+     "a": "Because the elbow motor is mounted on the upper arm and moves with it. It can only measure the angle relative to the upper arm, so that's what it reports."
+    },
+    {
+     "q": "So what angle does the forearm make with the table?",
+     "a": "θ1 + θ2. The angles add along the chain, like turning 30° and then another 45° means you've turned 75° in total."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "visual": "arm",
+   "props": {
+    "anim": "vectors"
+   },
+   "durationSec": 7,
+   "caption": "Each link is an arrow. Put them head to tail, and the hand is at the end of arrow 1 plus arrow 2.",
+   "faq": [
+    {
+     "q": "Why can we just add the arrows?",
+     "a": "Because position adds up step by step: from the shoulder go along arrow 1 to the elbow, then along arrow 2 to the hand. This is vector addition."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "visual": "arm",
+   "props": {
+    "anim": "components"
+   },
+   "durationSec": 8,
+   "caption": "Split each arrow into an across part ($L\\cos$) and an up part ($L\\sin$), then add the across parts and the up parts.",
+   "narration": "Split each arrow into an across part, length times cos of its angle, and an up part, length times sin. Add the across parts, and add the up parts.",
+   "faq": [
+    {
+     "q": "Why cos for across and sin for up?",
+     "a": "In a right-angled triangle with the arrow as the hypotenuse, the side next to the angle (adjacent) is L·cos, and the side opposite is L·sin. SOH-CAH-TOA."
+    },
+    {
+     "q": "Do I need my calculator in degrees?",
+     "a": "If your angles are in degrees, yes: DEG mode. Mixing up degrees and radians is the most common FK mistake."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "visual": "arm",
+   "props": {
+    "anim": "trace"
+   },
+   "durationSec": 9,
+   "caption": "Repeat this many times a second, and the robot always knows where its pen is.",
+   "faq": [
+    {
+     "q": "How often do real robots do this?",
+     "a": "Typically hundreds to thousands of times per second, every time the controller updates."
+    }
+   ]
+  }
+ ]
+}

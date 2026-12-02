@@ -1,0 +1,371 @@
+{
+ "id": "k-ik",
+ "track": "K",
+ "term": 1,
+ "title": "Inverse kinematics: which angles reach that point?",
+ "prerequisites": [
+  "k-fk"
+ ],
+ "courses": [
+  "industrial-automation"
+ ],
+ "estimatedMinutes": 45,
+ "hook": "To draw a square, you know where the pen has to go: corner, corner, corner, corner. But you can only command motor **angles**. Which angles put the pen exactly on each corner? And can the arm even reach?\n\nThat's **inverse kinematics (IK)**: position in, angles out. It's the maths that lets your Project 1 arm draw.",
+ "analogy": "Reach for a cup of tea on a table. You don't think \"shoulder 40°, elbow 70°\". Your brain solves IK for you without you noticing.\n\nTwo things to notice. First, there are usually **two ways** to reach the cup: elbow pointing up, or elbow tucked down, like reaching over or under a shelf. Second, if the cup is too far away, **no** angles work and you'd have to stand up and step closer. IK has to spot both of these.",
+ "widget": {
+  "component": "two-link-arm",
+  "props": {
+   "mode": "ik",
+   "L1": 0.12,
+   "L2": 0.1,
+   "x": 0.15,
+   "y": 0.08,
+   "editableLengths": true
+  }
+ },
+ "mathSteps": [
+  {
+   "math": "r^2 = x^2 + y^2 = [[x:3]]^2 + [[y:3]]^2 = [[r2:5]]\\ \\text{m}^2",
+   "principle": "Pythagoras' theorem",
+   "note": "r is the distance from the shoulder to the target. Drag the target ✚ and watch every step update."
+  },
+  {
+   "math": "|L_1 - L_2| \\le r \\le L_1 + L_2 \\;\\Rightarrow\\; [[rmin:2]] \\le [[r:3]] \\le [[rmax:2]]",
+   "principle": "triangle inequality: can it reach?",
+   "note": "If r is outside this range, no angles work: the target turns red and the numbers below show —."
+  },
+  {
+   "math": "r^2 = L_1^2 + L_2^2 - 2L_1L_2\\cos(180^\\circ - \\theta_2)",
+   "principle": "law of cosines in the shoulder–elbow–hand triangle",
+   "note": "The triangle's angle at the elbow is 180° − θ2, because θ2 = 0 is a straight arm."
+  },
+  {
+   "math": "r^2 = L_1^2 + L_2^2 + 2L_1L_2\\cos\\theta_2",
+   "principle": "cos(180° − a) = −cos a"
+  },
+  {
+   "math": "\\cos\\theta_2 = \\dfrac{r^2 - L_1^2 - L_2^2}{2L_1L_2} = \\dfrac{[[r2:5]] - [[L1^2:5]] - [[L2^2:5]]}{[[2*L1*L2:5]]} = [[c2:4]]",
+   "principle": "rearranging the equation"
+  },
+  {
+   "math": "\\theta_2 = \\pm\\cos^{-1}([[c2:4]]) = [[t2:1]]^\\circ",
+   "principle": "inverse cosine; minus = elbow up, plus = elbow down",
+   "note": "Flip between Elbow up and Elbow down in the widget: only the sign of θ2 changes here."
+  },
+  {
+   "math": "\\beta = \\operatorname{atan2}(L_2\\sin\\theta_2,\\ L_1 + L_2\\cos\\theta_2) = [[beta:1]]^\\circ",
+   "principle": "angle the forearm adds, seen from the shoulder",
+   "note": "atan2(opposite, adjacent) is tan⁻¹ that also keeps track of which quadrant you're in."
+  },
+  {
+   "math": "\\varphi = \\operatorname{atan2}(y, x) = [[phi:1]]^\\circ",
+   "principle": "direction from shoulder to target"
+  },
+  {
+   "math": "\\theta_1 = \\varphi - \\beta = [[phi:1]]^\\circ - ([[beta:1]]^\\circ) = [[t1:1]]^\\circ",
+   "principle": "subtracting angles"
+  },
+  {
+   "math": "x_{check} = L_1\\cos\\theta_1 + L_2\\cos(\\theta_1+\\theta_2) = [[L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180):3]]\\ \\text{m}",
+   "principle": "check with forward kinematics",
+   "note": "This should equal the target's x. Always check IK answers with FK."
+  }
+ ],
+ "workedExample": {
+  "prompt": "Arm with $L_1$ = 0.12 m and $L_2$ = 0.10 m. Find the elbow-up angles that put the pen at (0.15 m, 0.08 m).",
+  "steps": [
+   {
+    "math": "r^2 = 0.15^2 + 0.08^2 = 0.0225 + 0.0064 = 0.0289\\ \\text{m}^2,\\quad r = 0.17\\ \\text{m}",
+    "principle": "Pythagoras' theorem"
+   },
+   {
+    "math": "0.02 \\le 0.17 \\le 0.22\\ \\checkmark",
+    "principle": "triangle inequality: it can reach"
+   },
+   {
+    "math": "\\cos\\theta_2 = \\dfrac{0.0289 - 0.0144 - 0.0100}{2 \\times 0.12 \\times 0.10} = \\dfrac{0.0045}{0.024} = 0.1875",
+    "principle": "law of cosines, rearranged"
+   },
+   {
+    "math": "\\theta_2 = -\\cos^{-1}(0.1875) = -79.19^\\circ",
+    "principle": "inverse cosine; elbow up → negative"
+   },
+   {
+    "math": "\\beta = \\operatorname{atan2}(0.10\\sin(-79.19^\\circ),\\ 0.12 + 0.10 \\times 0.1875) = \\operatorname{atan2}(-0.0982,\\ 0.1388) = -35.30^\\circ",
+    "principle": "angle the forearm adds"
+   },
+   {
+    "math": "\\varphi = \\operatorname{atan2}(0.08,\\ 0.15) = 28.07^\\circ",
+    "principle": "direction to the target"
+   },
+   {
+    "math": "\\theta_1 = 28.07^\\circ - (-35.30^\\circ) = 63.37^\\circ",
+    "principle": "subtracting angles"
+   },
+   {
+    "math": "x = 0.12\\cos 63.37^\\circ + 0.10\\cos(-15.82^\\circ) = 0.0538 + 0.0962 = 0.150\\ \\text{m}\\ \\checkmark",
+    "principle": "check with forward kinematics"
+   }
+  ],
+  "answer": "θ1 ≈ 63.4°, θ2 ≈ −79.2° (elbow up). The elbow-down answer is the mirror image: θ2 = +79.2°, θ1 = 28.07° − 35.30° = −7.2°."
+ },
+ "yourTurn": [
+  {
+   "id": "ik-cos",
+   "prompt": "An arm has $L_1$ = {L1} m and $L_2$ = {L2} m. The pen must go to the point x = {x} m, y = {y} m. **What is cos θ2?** (a number, no unit)",
+   "params": {
+    "L1": {
+     "min": 0.1,
+     "max": 0.15,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "L2": {
+     "min": 0.08,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "x": {
+     "min": 0.08,
+     "max": 0.14,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "y": {
+     "min": 0.04,
+     "max": 0.09,
+     "step": 0.01,
+     "unit": "m"
+    }
+   },
+   "answer": "((x^2+y^2-L1^2-L2^2)/(2*L1*L2))",
+   "unit": "",
+   "tolerance": 0.02,
+   "absTolerance": 0.01,
+   "hints": [
+    "Shoulder, elbow and hand make a triangle. You know two sides (L1 and L2). First find the third side r, the distance from shoulder to target.",
+    "r² = x² + y² (Pythagoras). Then use the law of cosines rearranged: cos θ2 = (r² − L1² − L2²) / (2·L1·L2).",
+    "r² = {x}² + {y}² = [[x^2+y^2:5]] m². So cos θ2 = ([[x^2+y^2:5]] − [[L1^2:5]] − [[L2^2:5]]) / [[2*L1*L2:5]]."
+   ],
+   "solution": [
+    {
+     "math": "r^2 = {x}^2 + {y}^2 = [[x^2+y^2:5]]\\ \\text{m}^2",
+     "principle": "Pythagoras' theorem"
+    },
+    {
+     "math": "\\cos\\theta_2 = \\dfrac{r^2 - L_1^2 - L_2^2}{2L_1L_2} = \\dfrac{[[x^2+y^2:5]] - [[L1^2:5]] - [[L2^2:5]]}{[[2*L1*L2:5]]} = [[((x^2+y^2-L1^2-L2^2)/(2*L1*L2)):4]]",
+     "principle": "law of cosines, rearranged"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "(x^2+y^2-L1^2-L2^2)/(L1*L2)",
+     "explanation": "Close! You forgot the 2 in the bottom: it's 2·L1·L2."
+    },
+    {
+     "answer": "(x+y-L1-L2)/(2*L1*L2)",
+     "explanation": "Remember to square the lengths: r², L1² and L2²."
+    },
+    {
+     "answer": "(sqrt(x^2+y^2)-L1-L2)/(2*L1*L2)",
+     "explanation": "Use r² (r squared), not r, in the law of cosines."
+    }
+   ]
+  },
+  {
+   "id": "ik-t2",
+   "prompt": "An arm has $L_1$ = {L1} m and $L_2$ = {L2} m. The pen must go to the point x = {x} m, y = {y} m. **How big is the elbow bend, |θ2|, in degrees?**",
+   "params": {
+    "L1": {
+     "min": 0.1,
+     "max": 0.15,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "L2": {
+     "min": 0.08,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "x": {
+     "min": 0.08,
+     "max": 0.14,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "y": {
+     "min": 0.04,
+     "max": 0.09,
+     "step": 0.01,
+     "unit": "m"
+    }
+   },
+   "answer": "acos(((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi",
+   "unit": "deg",
+   "tolerance": 0.01,
+   "absTolerance": 0.5,
+   "hints": [
+    "First find cos θ2 (problem 1), then undo the cos.",
+    "|θ2| = cos⁻¹(cos θ2). Make sure your calculator gives degrees (DEG mode).",
+    "cos θ2 = [[((x^2+y^2-L1^2-L2^2)/(2*L1*L2)):4]], so |θ2| = cos⁻¹([[((x^2+y^2-L1^2-L2^2)/(2*L1*L2)):4]])."
+   ],
+   "solution": [
+    {
+     "math": "\\cos\\theta_2 = [[((x^2+y^2-L1^2-L2^2)/(2*L1*L2)):4]]",
+     "principle": "law of cosines, rearranged (problem 1)"
+    },
+    {
+     "math": "|\\theta_2| = \\cos^{-1}([[((x^2+y^2-L1^2-L2^2)/(2*L1*L2)):4]]) = [[acos(((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi:2]]^\\circ",
+     "principle": "inverse cosine"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "asin(((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi",
+     "explanation": "You used sin⁻¹. The law of cosines gives cos θ2, so undo it with cos⁻¹."
+    },
+    {
+     "answer": "180 - acos(((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi",
+     "explanation": "That's the triangle's inside angle at the elbow (180° − θ2). θ2 is measured from the upper arm's direction, so it's 180° minus that."
+    }
+   ]
+  },
+  {
+   "id": "ik-t1",
+   "prompt": "An arm has $L_1$ = {L1} m and $L_2$ = {L2} m. The pen must go to the point x = {x} m, y = {y} m. **Find the shoulder angle θ1 for the elbow-up solution**, in degrees.",
+   "params": {
+    "L1": {
+     "min": 0.1,
+     "max": 0.15,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "L2": {
+     "min": 0.08,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "x": {
+     "min": 0.08,
+     "max": 0.14,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "y": {
+     "min": 0.04,
+     "max": 0.09,
+     "step": 0.01,
+     "unit": "m"
+    }
+   },
+   "answer": "(atan2(y, x) + atan2(L2*sqrt(1-((x^2+y^2-L1^2-L2^2)/(2*L1*L2))^2), L1 + L2*((x^2+y^2-L1^2-L2^2)/(2*L1*L2))))*180/pi",
+   "unit": "deg",
+   "tolerance": 0.01,
+   "absTolerance": 0.5,
+   "hints": [
+    "You need two angles: φ, the direction from the shoulder to the target, and β, how far the forearm tilts the hand away from the upper arm's line. Then θ1 = φ − β.",
+    "φ = atan2(y, x). For elbow up, θ2 is negative: θ2 = −[[acos(((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi:2]]°. Then β = atan2(L2·sin θ2, L1 + L2·cos θ2), which comes out negative too.",
+    "φ = [[atan2(y,x)*180/pi:2]]° and β = −[[atan2(L2*sqrt(1-((x^2+y^2-L1^2-L2^2)/(2*L1*L2))^2), L1 + L2*((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi:2]]°. So θ1 = φ − β."
+   ],
+   "solution": [
+    {
+     "math": "\\cos\\theta_2 = [[((x^2+y^2-L1^2-L2^2)/(2*L1*L2)):4]],\\quad \\theta_2 = -[[acos(((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi:2]]^\\circ",
+     "principle": "law of cosines; elbow up → negative"
+    },
+    {
+     "math": "\\beta = \\operatorname{atan2}(L_2\\sin\\theta_2,\\ L_1 + L_2\\cos\\theta_2) = -[[atan2(L2*sqrt(1-((x^2+y^2-L1^2-L2^2)/(2*L1*L2))^2), L1 + L2*((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi:2]]^\\circ",
+     "principle": "angle the forearm adds"
+    },
+    {
+     "math": "\\varphi = \\operatorname{atan2}({y},\\ {x}) = [[atan2(y,x)*180/pi:2]]^\\circ",
+     "principle": "direction to the target"
+    },
+    {
+     "math": "\\theta_1 = \\varphi - \\beta = [[atan2(y,x)*180/pi:2]]^\\circ + [[atan2(L2*sqrt(1-((x^2+y^2-L1^2-L2^2)/(2*L1*L2))^2), L1 + L2*((x^2+y^2-L1^2-L2^2)/(2*L1*L2)))*180/pi:2]]^\\circ = [[(atan2(y,x)+atan2(L2*sqrt(1-((x^2+y^2-L1^2-L2^2)/(2*L1*L2))^2), L1 + L2*((x^2+y^2-L1^2-L2^2)/(2*L1*L2))))*180/pi:2]]^\\circ",
+     "principle": "subtracting angles"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "(atan2(y, x) - atan2(L2*sqrt(1-((x^2+y^2-L1^2-L2^2)/(2*L1*L2))^2), L1 + L2*((x^2+y^2-L1^2-L2^2)/(2*L1*L2))))*180/pi",
+     "explanation": "That's the elbow-DOWN answer. For elbow up, θ2 is negative, so β is negative and θ1 = φ − β ends up bigger than φ."
+    },
+    {
+     "answer": "atan2(y, x)*180/pi",
+     "explanation": "That's φ, the direction to the target. The upper arm isn't pointing straight at the target: it's tilted by β because the elbow is bent."
+    }
+   ]
+  }
+ ],
+ "realWorld": {
+  "robotics": "Every time you tell a robot \"go there\", IK runs. A robot arm drawing a square solves IK for each point along the edges. In Project 1 you'll write this IK function in firmware.",
+  "power": "A two-axis solar tracker runs IK backwards from the sun: given where the sun is in the sky (from the date and time), it works out the two motor angles that point the panel straight at it. Pointing straight at the sun can collect a lot more energy than a fixed panel.",
+  "motorsport": "Motorsport factories use robot arms to lay carbon-fibre sheets and to machine parts. The programmer gives the path the tool must follow, and IK turns every point of that path into joint angles."
+ },
+ "explainerId": "ik-explainer",
+ "videos": [
+  {
+   "channel": "Modern Robotics (Kevin Lynch)",
+   "topic": "Inverse kinematics",
+   "searchQuery": "Modern Robotics Kevin Lynch inverse kinematics"
+  },
+  {
+   "channel": "YouTube search",
+   "topic": "Two-link arm IK with the law of cosines",
+   "searchQuery": "two link robot arm inverse kinematics law of cosines"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "question": "Inverse kinematics starts with ___ and finds ___.",
+   "choices": [
+    "hand position → joint angles",
+    "joint angles → hand position",
+    "motor current → torque",
+    "speed → position"
+   ],
+   "correctIndex": 0,
+   "explanation": "Inverse = the opposite of forward: you know where the hand must go, and you find the angles."
+  },
+  {
+   "id": "q2",
+   "question": "$L_1$ = 12 cm, $L_2$ = 10 cm. Which target can the arm NOT reach?",
+   "choices": [
+    "(15 cm, 8 cm)",
+    "(20 cm, 10 cm)",
+    "(5 cm, 0)",
+    "(0, 21 cm)"
+   ],
+   "correctIndex": 1,
+   "explanation": "r = √(20² + 10²) = 22.4 cm, which is more than L1 + L2 = 22 cm. The others have r = 17, 5 and 21 cm, all between 2 and 22 cm."
+  },
+  {
+   "id": "q3",
+   "question": "Why are there usually two IK solutions?",
+   "choices": [
+    "The elbow can bend up or down: mirror-image triangles",
+    "Because cos⁻¹ is inaccurate",
+    "One for each motor",
+    "Because of gravity"
+   ],
+   "correctIndex": 0,
+   "explanation": "The shoulder–elbow–hand triangle can be flipped across the line from shoulder to target, so θ2 can be + or −."
+  },
+  {
+   "id": "q4",
+   "question": "Why use atan2(y, x) instead of tan⁻¹(y/x)?",
+   "choices": [
+    "atan2 knows which quadrant the point is in",
+    "atan2 is faster",
+    "tan⁻¹ only works in radians",
+    "They always give the same answer"
+   ],
+   "correctIndex": 0,
+   "explanation": "(1, 1) and (−1, −1) have the same y/x = 1, but point in opposite directions. atan2 looks at the signs of x and y separately, so it gets 45° and −135° right."
+  }
+ ]
+}

@@ -11,7 +11,7 @@ import { DATA_VERSION } from './types';
 
 const APP_TAG = 'the-workshop';
 
-const emptyProgress = (): Learner['progress'] => ({ lessons: {}, xp: 0, badges: [], studyDays: [] });
+const emptyProgress = (): Learner['progress'] => ({ lessons: {}, xp: 0, badges: [], studyDays: [], videoLinks: {} });
 
 export interface BackupFile {
   app: typeof APP_TAG;
@@ -52,10 +52,16 @@ export function migrate(raw: Record<string, unknown>): AppData {
   const learners = (raw.learners ?? {}) as Record<string, Learner>;
   const ids = Object.keys(learners);
   if (ids.length === 0) throw new BackupError('This backup has no learner data in it.');
-  // (Future: if (version < 2) { ...upgrade steps... })
   const fixed: Record<string, Learner> = {};
   for (const id of ids) {
     const l = learners[id];
+    // v1 → v2: lesson progress gained `problems` and `quiz`; progress gained `videoLinks` (filled by emptyProgress below).
+    if (version < 2 && l.progress?.lessons) {
+      for (const lp of Object.values(l.progress.lessons)) {
+        lp.problems ??= {};
+        lp.quiz ??= {};
+      }
+    }
     fixed[id] = {
       ...l,
       settings: { ...defaultSettings, ...(l.settings ?? {}) },

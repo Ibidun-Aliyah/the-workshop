@@ -31,12 +31,30 @@ export interface Settings {
   lastBackupAt: string | null;
 }
 
-/** Per-lesson progress. Filled in from Phase 1. */
+/** Progress on one "Your turn" problem. */
+export interface ProblemProgress {
+  /** Seed for the random numbers — saved so the same numbers come back after a reload. */
+  seed: number;
+  /** Wrong attempts on the current numbers (drives the hint ladder). */
+  wrong: number;
+  solved: boolean;
+  /** She pressed "Show me" or used up 3 attempts. */
+  revealed: boolean;
+  /** How many different number sets she has solved (practice). */
+  solvedCount: number;
+  lastInput: string;
+}
+
+/** Per-lesson progress. */
 export interface LessonProgress {
   status: 'not-started' | 'in-progress' | 'done';
   /** Which section of the lesson she was on, so she can resume after a power cut. */
   section: number;
   updatedAt: string;
+  problems: Record<string, ProblemProgress>;
+  /** Quick-check answers: question id → chosen option index. */
+  quiz: Record<string, number>;
+  completedAt?: string;
 }
 
 export interface Progress {
@@ -45,6 +63,8 @@ export interface Progress {
   badges: string[];
   /** ISO dates (yyyy-mm-dd) she studied on — for gentle streaks. */
   studyDays: string[];
+  /** Direct video links she pasted to replace a search link. Key: "lessonId:videoIndex". */
+  videoLinks: Record<string, string>;
 }
 
 export interface Learner {
@@ -59,7 +79,7 @@ export interface Learner {
 }
 
 /** Bump this when the saved shape changes, and add a step in migrate() (backup.ts). */
-export const DATA_VERSION = 1;
+export const DATA_VERSION = 2;
 
 export interface AppData {
   version: number;

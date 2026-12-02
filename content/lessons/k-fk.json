@@ -1,0 +1,353 @@
+{
+ "id": "k-fk",
+ "track": "K",
+ "term": 1,
+ "title": "Forward kinematics: where is the hand?",
+ "prerequisites": [
+  "m-trig-rotation",
+  "k-dof"
+ ],
+ "courses": [
+  "industrial-automation"
+ ],
+ "estimatedMinutes": 35,
+ "hook": "A robot arm's motors only know one thing each: their own angle. Nobody tells the robot where its pen is. So how does it know where to draw?\n\nThe answer is **forward kinematics (FK)**: turning joint angles into a position. Every robot arm, 3D printer and CNC machine does this many times a second.",
+ "analogy": "Close your eyes and bend your elbow. You still know exactly where your hand is, because your brain adds up your shoulder angle and your elbow angle. FK is the same thing written as maths.\n\nOr think of giving directions in a market: \"walk 12 steps facing the fabric stalls, then turn 45° to your left and walk 10 more steps.\" Where you end up is the first walk **plus** the second walk. Each walk is an arrow, and the second turn is measured from the way you were already facing.",
+ "widget": {
+  "component": "two-link-arm",
+  "props": {
+   "mode": "fk",
+   "L1": 0.12,
+   "L2": 0.1,
+   "t1": 30,
+   "t2": 45
+  }
+ },
+ "mathSteps": [
+  {
+   "math": "x_e = L_1\\cos\\theta_1 = [[L1:2]]\\cos([[t1:0]]^\\circ) = [[xe:3]]\\ \\text{m}",
+   "principle": "x-part of an arrow: length × cos of its angle",
+   "note": "$x_e, y_e$ is the elbow. Move the sliders and watch every number below update."
+  },
+  {
+   "math": "y_e = L_1\\sin\\theta_1 = [[L1:2]]\\sin([[t1:0]]^\\circ) = [[ye:3]]\\ \\text{m}",
+   "principle": "y-part of an arrow: length × sin of its angle"
+  },
+  {
+   "math": "\\theta_1 + \\theta_2 = [[t1:0]]^\\circ + ([[t2:0]]^\\circ) = [[t12:0]]^\\circ",
+   "principle": "angles add along a chain",
+   "note": "θ2 is measured from the upper arm, not from the table. So the forearm points at θ1 + θ2 from the table."
+  },
+  {
+   "math": "x = x_e + L_2\\cos(\\theta_1+\\theta_2) = [[xe:3]] + [[L2:2]]\\cos([[t12:0]]^\\circ) = [[x:3]]\\ \\text{m}",
+   "principle": "vector addition: arrows head to tail"
+  },
+  {
+   "math": "y = y_e + L_2\\sin(\\theta_1+\\theta_2) = [[ye:3]] + [[L2:2]]\\sin([[t12:0]]^\\circ) = [[y:3]]\\ \\text{m}",
+   "principle": "vector addition: arrows head to tail"
+  },
+  {
+   "math": "r = \\sqrt{x^2 + y^2} = [[r:3]]\\ \\text{m}",
+   "principle": "Pythagoras' theorem",
+   "note": "r is the straight-line distance from shoulder to hand. Try to make r bigger than $L_1 + L_2$ = [[L1+L2:2]] m. You can't!"
+  }
+ ],
+ "workedExample": {
+  "prompt": "Arm with $L_1$ = 0.12 m and $L_2$ = 0.10 m. The shoulder is at θ1 = 30° and the elbow at θ2 = 45°. Where is the pen?",
+  "steps": [
+   {
+    "math": "x_e = 0.12\\cos 30^\\circ = 0.12 \\times 0.8660 = 0.1039\\ \\text{m}",
+    "principle": "x-part of an arrow: length × cos"
+   },
+   {
+    "math": "y_e = 0.12\\sin 30^\\circ = 0.12 \\times 0.5 = 0.0600\\ \\text{m}",
+    "principle": "y-part of an arrow: length × sin"
+   },
+   {
+    "math": "\\theta_1 + \\theta_2 = 30^\\circ + 45^\\circ = 75^\\circ",
+    "principle": "angles add along a chain"
+   },
+   {
+    "math": "x = 0.1039 + 0.10\\cos 75^\\circ = 0.1039 + 0.0259 = 0.1298\\ \\text{m}",
+    "principle": "vector addition"
+   },
+   {
+    "math": "y = 0.0600 + 0.10\\sin 75^\\circ = 0.0600 + 0.0966 = 0.1566\\ \\text{m}",
+    "principle": "vector addition"
+   }
+  ],
+  "answer": "The pen is at (0.130 m, 0.157 m): about 13.0 cm across and 15.7 cm up from the shoulder. Set the widget to 30° and 45° to check."
+ },
+ "yourTurn": [
+  {
+   "id": "fk-x",
+   "prompt": "A two-link arm has upper arm $L_1$ = {L1} m and forearm $L_2$ = {L2} m. The shoulder angle is θ1 = {t1}° and the elbow angle is θ2 = {t2}°. **How far across (x) is the hand from the shoulder?**",
+   "params": {
+    "L1": {
+     "min": 0.08,
+     "max": 0.15,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "L2": {
+     "min": 0.06,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "t1": {
+     "min": 10,
+     "max": 45,
+     "step": 5,
+     "unit": "deg"
+    },
+    "t2": {
+     "min": 10,
+     "max": 45,
+     "step": 5,
+     "unit": "deg"
+    }
+   },
+   "answer": "L1*cos(t1*pi/180) + L2*cos((t1+t2)*pi/180)",
+   "unit": "m",
+   "tolerance": 0.02,
+   "absTolerance": 0.002,
+   "hints": [
+    "The hand is two arrows added head to tail: shoulder→elbow, then elbow→hand. Find the x-part of each arrow.",
+    "An arrow of length L pointing at angle φ from the table has x-part L·cos φ. The forearm points at θ1 + θ2 = [[t1+t2]]° from the table, not at θ2.",
+    "x = L1·cos θ1 + L2·cos(θ1 + θ2) = {L1}·cos {t1}° + {L2}·cos [[t1+t2]]°. Check your calculator is in DEG mode."
+   ],
+   "solution": [
+    {
+     "math": "x_e = L_1\\cos\\theta_1 = {L1}\\cos {t1}^\\circ = [[L1*cos(t1*pi/180):4]]\\ \\text{m}",
+     "principle": "x-part of an arrow: length × cos"
+    },
+    {
+     "math": "\\theta_1+\\theta_2 = {t1}^\\circ + {t2}^\\circ = [[t1+t2]]^\\circ",
+     "principle": "angles add along a chain"
+    },
+    {
+     "math": "L_2\\cos(\\theta_1+\\theta_2) = {L2}\\cos [[t1+t2]]^\\circ = [[L2*cos((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "principle": "x-part of an arrow"
+    },
+    {
+     "math": "x = [[L1*cos(t1*pi/180):4]] + [[L2*cos((t1+t2)*pi/180):4]] = [[L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "principle": "vector addition"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "L1*cos(t1*pi/180) + L2*cos(t2*pi/180)",
+     "explanation": "It looks like you used θ2 on its own for the forearm. θ2 is measured from the upper arm, so the forearm's angle from the table is θ1 + θ2."
+    },
+    {
+     "answer": "L1*cos(t1) + L2*cos(t1+t2)",
+     "explanation": "Your calculator seems to be in RADIAN mode. Switch it to DEG (degrees) and try again."
+    },
+    {
+     "answer": "L1*sin(t1*pi/180) + L2*sin((t1+t2)*pi/180)",
+     "explanation": "That's the y (up) distance. For x (across), use cos."
+    }
+   ]
+  },
+  {
+   "id": "fk-y",
+   "prompt": "A two-link arm has upper arm $L_1$ = {L1} m and forearm $L_2$ = {L2} m. The shoulder angle is θ1 = {t1}° and the elbow angle is θ2 = {t2}°. **How far up (y) is the hand from the shoulder?**",
+   "params": {
+    "L1": {
+     "min": 0.08,
+     "max": 0.15,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "L2": {
+     "min": 0.06,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "t1": {
+     "min": 10,
+     "max": 45,
+     "step": 5,
+     "unit": "deg"
+    },
+    "t2": {
+     "min": 10,
+     "max": 45,
+     "step": 5,
+     "unit": "deg"
+    }
+   },
+   "answer": "L1*sin(t1*pi/180) + L2*sin((t1+t2)*pi/180)",
+   "unit": "m",
+   "tolerance": 0.02,
+   "absTolerance": 0.002,
+   "hints": [
+    "Same idea as x: add the up-parts (y-parts) of the two arrows.",
+    "The y-part of an arrow of length L at angle φ is L·sin φ. The forearm's angle is θ1 + θ2 = [[t1+t2]]°.",
+    "y = L1·sin θ1 + L2·sin(θ1 + θ2) = {L1}·sin {t1}° + {L2}·sin [[t1+t2]]°."
+   ],
+   "solution": [
+    {
+     "math": "y_e = L_1\\sin\\theta_1 = {L1}\\sin {t1}^\\circ = [[L1*sin(t1*pi/180):4]]\\ \\text{m}",
+     "principle": "y-part of an arrow: length × sin"
+    },
+    {
+     "math": "L_2\\sin(\\theta_1+\\theta_2) = {L2}\\sin [[t1+t2]]^\\circ = [[L2*sin((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "principle": "y-part of an arrow; angles add along a chain"
+    },
+    {
+     "math": "y = [[L1*sin(t1*pi/180):4]] + [[L2*sin((t1+t2)*pi/180):4]] = [[L1*sin(t1*pi/180)+L2*sin((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "principle": "vector addition"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "L1*sin(t1*pi/180) + L2*sin(t2*pi/180)",
+     "explanation": "It looks like you used θ2 on its own for the forearm. Its angle from the table is θ1 + θ2."
+    },
+    {
+     "answer": "L1*sin(t1) + L2*sin(t1+t2)",
+     "explanation": "Your calculator seems to be in RADIAN mode. Switch it to DEG (degrees) and try again."
+    },
+    {
+     "answer": "L1*cos(t1*pi/180) + L2*cos((t1+t2)*pi/180)",
+     "explanation": "That's the x (across) distance. For y (up), use sin."
+    }
+   ]
+  },
+  {
+   "id": "fk-r",
+   "prompt": "A two-link arm has upper arm $L_1$ = {L1} m and forearm $L_2$ = {L2} m. The shoulder angle is θ1 = {t1}° and the elbow angle is θ2 = {t2}°. **What is the straight-line distance r from the shoulder to the hand?**",
+   "params": {
+    "L1": {
+     "min": 0.08,
+     "max": 0.15,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "L2": {
+     "min": 0.06,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "t1": {
+     "min": 10,
+     "max": 45,
+     "step": 5,
+     "unit": "deg"
+    },
+    "t2": {
+     "min": 40,
+     "max": 120,
+     "step": 10,
+     "unit": "deg"
+    }
+   },
+   "answer": "sqrt((L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180))^2 + (L1*sin(t1*pi/180)+L2*sin((t1+t2)*pi/180))^2)",
+   "unit": "m",
+   "tolerance": 0.02,
+   "absTolerance": 0.002,
+   "hints": [
+    "First find where the hand is: its x and y, like in problems 1 and 2.",
+    "The distance from (0, 0) to (x, y) is r = √(x² + y²), by Pythagoras.",
+    "x = [[L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180):4]] m and y = [[L1*sin(t1*pi/180)+L2*sin((t1+t2)*pi/180):4]] m. Now r = √(x² + y²)."
+   ],
+   "solution": [
+    {
+     "math": "x = [[L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180):4]]\\ \\text{m},\\quad y = [[L1*sin(t1*pi/180)+L2*sin((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "principle": "forward kinematics"
+    },
+    {
+     "math": "r = \\sqrt{x^2+y^2} = [[sqrt((L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180))^2 + (L1*sin(t1*pi/180)+L2*sin((t1+t2)*pi/180))^2):4]]\\ \\text{m}",
+     "principle": "Pythagoras' theorem"
+    },
+    {
+     "math": "r = \\sqrt{L_1^2 + L_2^2 + 2L_1L_2\\cos\\theta_2} = [[sqrt(L1^2+L2^2+2*L1*L2*cos(t2*pi/180)):4]]\\ \\text{m}",
+     "principle": "law of cosines (a shortcut)",
+     "note": "Bonus: r doesn't depend on θ1 at all, only on how much the elbow bends. That fact is the key to inverse kinematics in the next lesson."
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "L1 + L2",
+     "explanation": "L1 + L2 is the reach with a perfectly straight arm. Here the elbow is bent, so the hand is closer."
+    },
+    {
+     "answer": "sqrt((L1*cos(t1*pi/180)+L2*cos((t1+t2)*pi/180))^2 + (L1*sin(t1*pi/180)+L2*sin((t1+t2)*pi/180))^2)*100",
+     "explanation": "Check your units: the lengths are in metres."
+    }
+   ]
+  }
+ ],
+ "realWorld": {
+  "robotics": "Every robot arm runs FK constantly: it reads its joint angles from encoders and computes where the tool is. In Project 1 your arm uses exactly these two equations to know where its pen is.",
+  "power": "A two-axis solar tracker is a small chain of joints: one motor turns the panel around, another tilts it. FK tells you which way the panel faces for given motor angles, and so how much Lagos sunshine it catches.",
+  "motorsport": "Race engineers use the same chain-of-angles maths for wheel suspension. Each wheel hangs on hinged arms; as the arms swing over bumps, FK gives where the wheel ends up and how it tilts, which decides grip. (We'll explain suspension from scratch when we get there.)"
+ },
+ "explainerId": "fk-explainer",
+ "videos": [
+  {
+   "channel": "Modern Robotics (Kevin Lynch)",
+   "topic": "Forward kinematics",
+   "searchQuery": "Modern Robotics Kevin Lynch forward kinematics"
+  },
+  {
+   "channel": "3Blue1Brown",
+   "topic": "Vectors: what even are they?",
+   "searchQuery": "3Blue1Brown vectors what even are they essence of linear algebra"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "question": "Forward kinematics starts with ___ and finds ___.",
+   "choices": [
+    "joint angles → hand position",
+    "hand position → joint angles",
+    "motor torque → speed",
+    "link mass → joint angles"
+   ],
+   "correctIndex": 0,
+   "explanation": "Forward = angles in, position out. Going the other way (position in, angles out) is inverse kinematics, the next lesson."
+  },
+  {
+   "id": "q2",
+   "question": "The forearm's angle measured from the table is:",
+   "choices": [
+    "θ2",
+    "θ1 + θ2",
+    "θ1 − θ2",
+    "90° − θ2"
+   ],
+   "correctIndex": 1,
+   "explanation": "θ2 is measured from the upper arm, which is already turned by θ1, so the angles add along the chain."
+  },
+  {
+   "id": "q3",
+   "question": "$L_1$ = 12 cm, $L_2$ = 10 cm, θ1 = 0° and θ2 = 0°. Where is the hand?",
+   "choices": [
+    "(22 cm, 0)",
+    "(12 cm, 10 cm)",
+    "(0, 22 cm)",
+    "(2 cm, 0)"
+   ],
+   "correctIndex": 0,
+   "explanation": "Both angles are zero, so the arm lies straight along the x-axis: x = 12 + 10 = 22 cm, y = 0."
+  },
+  {
+   "id": "q4",
+   "question": "Can this arm's hand ever be 25 cm from the shoulder?",
+   "choices": [
+    "No: the most is L1 + L2 = 22 cm",
+    "Yes, with θ2 = 90°",
+    "Yes, with θ1 = 90°",
+    "Only if the motors are strong enough"
+   ],
+   "correctIndex": 0,
+   "explanation": "Two arrows of 12 and 10 cm can add up to at most 22 cm, when they point the same way. Motor strength doesn't change geometry."
+  }
+ ]
+}

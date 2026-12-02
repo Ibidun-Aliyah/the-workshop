@@ -16,6 +16,10 @@ import {
   type Course,
   type Track,
 } from '../src/content/schema';
+import { computeAnswer, fillTemplate, generateParams, withinTolerance } from '../src/lessons/check';
+import { widgetNames } from '../src/widgets/registry';
+import { sceneNames } from '../src/explainers/scenes';
+import type { Lesson, Problem } from '../src/content/schema';
 import semester from './courses/semester.json';
 import schedule from './schedule/styles.json';
 import tracks from './tracks.json';
@@ -86,5 +90,50 @@ describe('content', () => {
     for (const f of jsonFiles('gamification').filter((f) => f.name.includes('engineers')))
       (f.data as unknown[]).forEach((c, i) => validateEngineerCard(issues, `${f.name}[${i}]`, c));
     expectNoIssues(issues);
+  });
+
+  it('every lesson uses a widget that exists, and every explainer scene a visual that exists', () => {
+    for (const f of jsonFiles('lessons')) expect(widgetNames, f.name).toContain(f.data.widget.component);
+    for (const f of jsonFiles('explainers'))
+      for (const sc of f.data.scenes) expect(sceneNames, `${f.name} ${sc.id}`).toContain(sc.visual);
+  });
+
+  it('concepts point at lessons that exist', () => {
+    const lessonIds = new Set(jsonFiles('lessons').map((f) => f.data.id));
+    for (const c of concepts as Concept[]) if (c.lessonId) expect(lessonIds.has(c.lessonId), c.id).toBe(true);
+  });
+
+  it('every problem gives a real answer for many random number sets, and its text fills in cleanly', () => {
+    for (const f of jsonFiles('lessons')) {
+      const lesson = f.data as Lesson;
+      for (const p of lesson.yourTurn as Problem[]) {
+        for (let seed = 0; seed < 300; seed++) {
+          const params = generateParams(p, seed);
+          const where = `${f.name} ${p.id} seed ${seed} ${JSON.stringify(params)}`;
+          const ans = computeAnswer(p, params);
+          expect(Number.isFinite(ans), where).toBe(true);
+          for (const text of [p.prompt, ...p.hints, ...p.solution.flatMap((s) => [s.math, s.note ?? ''])]) {
+            const filled = fillTemplate(text, params);
+            expect(filled, where).not.toMatch(/\[\[|⚠ERR|NaN|Infinity/);
+          }
+        }
+      }
+    }
+  });
+
+  it("a common mistake never equals the correct answer (otherwise it can't be diagnosed)", () => {
+    for (const f of jsonFiles('lessons')) {
+      for (const p of (f.data as Lesson).yourTurn as Problem[]) {
+        for (const m of p.commonMistakes ?? []) {
+          let clashes = 0;
+          for (let seed = 0; seed < 200; seed++) {
+            const params = generateParams(p, seed);
+            const fake = { ...p, answer: m.answer };
+            if (withinTolerance(computeAnswer(fake, params), computeAnswer(p, params), p.tolerance, p.absTolerance)) clashes++;
+          }
+          expect(clashes, `${f.name} ${p.id} mistake "${m.answer}"`).toBeLessThan(20);
+        }
+      }
+    }
   });
 });

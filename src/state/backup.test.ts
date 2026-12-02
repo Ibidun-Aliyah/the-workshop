@@ -33,6 +33,17 @@ describe('backup export/import', () => {
     expect(fixed.learners[id].settings.narration).toBe(true);
   });
 
+  it('upgrades v1 lesson progress (adds problems and quiz)', () => {
+    const data = makeAppData();
+    const id = data.activeLearnerId;
+    const old = structuredClone(data) as unknown as Record<string, any>;
+    old.version = 1;
+    old.learners[id].progress.lessons = { 'k-fk': { status: 'in-progress', section: 2, updatedAt: 'x' } };
+    const fixed = migrate(old);
+    expect(fixed.version).toBe(2);
+    expect(fixed.learners[id].progress.lessons['k-fk']).toMatchObject({ section: 2, problems: {}, quiz: {} });
+  });
+
   it('refuses data from a newer app version', () => {
     const data = { ...makeAppData(), version: 999 };
     expect(() => migrate(data as unknown as Record<string, unknown>)).toThrow(/newer version/);

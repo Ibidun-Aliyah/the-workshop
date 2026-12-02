@@ -29,7 +29,7 @@ export function makeLearner(displayName = 'Learner'): Learner {
     onboarded: false,
     settings: { ...defaultSettings },
     courses: structuredClone(defaultCourses),
-    progress: { lessons: {}, xp: 0, badges: [], studyDays: [] },
+    progress: { lessons: {}, xp: 0, badges: [], studyDays: [], videoLinks: {} },
   };
 }
 

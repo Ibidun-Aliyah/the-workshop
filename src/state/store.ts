@@ -8,12 +8,16 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { makeAppData } from './defaults';
 import { migrate } from './backup';
 import { idbStorage } from './storage';
-import type { AppData, Learner, Settings } from './types';
+import type { AppData, Learner, LessonProgress, Settings } from './types';
 import { DATA_VERSION } from './types';
 
 interface Actions {
   updateSettings: (patch: Partial<Settings>) => void;
   updateLearner: (patch: Partial<Omit<Learner, 'id' | 'settings'>>) => void;
+  /** Change one lesson's progress (creates it if new) and marks today as a study day. */
+  updateLesson: (lessonId: string, fn: (p: LessonProgress) => LessonProgress) => void;
+  /** Save (or clear, with '') a pasted video link. */
+  setVideoLink: (key: string, url: string) => void;
   /** Replace everything (used by "Import backup"). */
   replaceAll: (data: AppData) => void;
   /** Start over with a fresh learner. */
@@ -35,6 +39,21 @@ export const useStore = create<Store>()(
         hydrated: false,
         updateSettings: (patch) => patchActive((l) => ({ ...l, settings: { ...l.settings, ...patch } })),
         updateLearner: (patch) => patchActive((l) => ({ ...l, ...patch })),
+        updateLesson: (lessonId, fn) =>
+          patchActive((l) => {
+            const before = l.progress.lessons[lessonId] ?? emptyLessonProgress();
+            const after = { ...fn(before), updatedAt: new Date().toISOString() };
+            const today = new Date().toISOString().slice(0, 10);
+            const studyDays = l.progress.studyDays.includes(today) ? l.progress.studyDays : [...l.progress.studyDays, today];
+            return { ...l, progress: { ...l.progress, studyDays, lessons: { ...l.progress.lessons, [lessonId]: after } } };
+          }),
+        setVideoLink: (key, url) =>
+          patchActive((l) => {
+            const videoLinks = { ...l.progress.videoLinks };
+            if (url) videoLinks[key] = url;
+            else delete videoLinks[key];
+            return { ...l, progress: { ...l.progress, videoLinks } };
+          }),
         replaceAll: (data) => setState({ ...data }),
         resetAll: () => setState({ ...makeAppData() }),
       };
@@ -55,3 +74,11 @@ export const useStore = create<Store>()(
 export const useLearner = () => useStore((s) => s.learners[s.activeLearnerId]);
 /** The current learner's settings. */
 export const useSettings = () => useStore((s) => s.learners[s.activeLearnerId].settings);
+
+export function emptyLessonProgress(): LessonProgress {
+  return { status: 'not-started', section: 0, updatedAt: new Date().toISOString(), problems: {}, quiz: {} };
+}
+
+/** One lesson's progress for the current learner (undefined if never opened). */
+export const useLessonProgress = (lessonId: string) =>
+  useStore((s) => s.learners[s.activeLearnerId].progress.lessons[lessonId]);

@@ -51,7 +51,11 @@ export interface SolutionStep {
  */
 export interface Problem {
   id: string;
-  /** Prompt text; {name} is replaced with the parameter value, e.g. "L1 = {L1} m". */
+  /**
+   * Prompt text. Templates work here and in hints and solution steps:
+   *   {name}     → parameter value, e.g. "L1 = {L1} m"
+   *   [[expr:3]] → any mathjs expression of the parameters, rounded to 3 d.p.
+   */
   prompt: string;
   params: Record<string, { min: number; max: number; step: number; unit?: string }>;
   /** mathjs expression for the correct answer, in the answer unit. */
@@ -60,6 +64,8 @@ export interface Problem {
   unit: string;
   /** Relative tolerance (0.02 = 2%). */
   tolerance: number;
+  /** Optional absolute tolerance in the answer unit (useful near zero, or for angles: 0.5°). */
+  absTolerance?: number;
   /** Progressive hints: vague → specific. At least 3. */
   hints: string[];
   /** Full solution, revealed after 3 wrong tries or "Show me". */
@@ -216,6 +222,8 @@ export function validateProblem(issues: Issues, where: string, p: unknown) {
   if (typeof p.unit !== 'string') issues.add(where, 'unit must be a string ("" if unitless)');
   if (!isNum(p.tolerance) || p.tolerance <= 0 || p.tolerance > 0.2)
     issues.add(where, 'tolerance must be between 0 and 0.2');
+  if (p.absTolerance !== undefined && (!isNum(p.absTolerance) || p.absTolerance < 0))
+    issues.add(where, 'absTolerance must be a positive number');
   if (!Array.isArray(p.hints) || p.hints.length < 3 || !p.hints.every(isStr))
     issues.add(where, 'needs at least 3 progressive hints');
   if (!isObj(p.params)) issues.add(where, 'params must be an object');

@@ -275,3 +275,127 @@ label.field {
   .topbar { padding: 8px 12px; gap: 8px; }
   main { padding: 16px 12px 40px; }
 }
+
+/* ================= Phase 1a: lessons, explainers, skill map ================= */
+a.btn.primary-link { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.tex-block { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.katex { font-size: 1.08em; }
+
+/* Lesson layout */
+.lesson { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: start; }
+.lesson-nav { position: sticky; top: 70px; }
+.lesson-nav ol { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 2px; }
+.lesson-nav button { width: 100%; justify-content: flex-start; background: transparent; border-color: transparent; padding: 6px 8px; font-weight: 500; text-align: left; }
+.lesson-nav button[aria-current='step'] { background: var(--surface); border-color: var(--accent); font-weight: 700; }
+.sec-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.75rem; flex: none; }
+.lesson-nav button[aria-current='step'] .sec-num { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.lesson-main { min-width: 0; }
+.lesson-main > .stack > p, .lesson-main > .stack > div > p { max-width: 72ch; }
+.section-title { color: var(--accent); }
+.lesson-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.play-and-maths { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.play-widget { position: sticky; top: 70px; }
+@media (max-width: 900px) {
+  .lesson { grid-template-columns: 1fr; }
+  .lesson-nav { position: static; }
+  .lesson-nav ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .play-and-maths { grid-template-columns: 1fr; }
+  .play-widget { position: static; }
+}
+
+/* Steps with principles in brackets */
+.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.step::marker { color: var(--text-muted); font-weight: 700; }
+.step-math { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.step-math .tex-block { flex: 0 1 auto; max-width: 100%; }
+.principle { color: var(--accent-2); font-style: italic; font-size: 0.92rem; }
+.step-note p { margin: 0 0 4px; }
+
+/* Problems & feedback */
+.problem.is-solved { border-color: var(--success); }
+.feedback { border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; border: 1px solid var(--border); background: var(--surface-2); }
+.feedback p { margin: 0; }
+.feedback.good { border-color: var(--success); }
+.feedback.good strong, p.feedback.good { color: var(--success); }
+.feedback.try { border-color: var(--warning); }
+.feedback.info { border-style: dashed; }
+.hints { display: grid; gap: 6px; margin: 8px 0; }
+.hint { padding: 8px 12px; border-left: 4px solid var(--accent-2); background: var(--surface-2); border-radius: 0 var(--radius) var(--radius) 0; }
+.hint p { display: inline; margin: 0; }
+.solution { border-top: 1px dashed var(--border); margin-top: 10px; padding-top: 10px; }
+.quiz-q { font-weight: 700; padding: 0 4px; display: flex; gap: 6px; }
+.quiz-q p, .quiz-choice p { margin: 0; }
+.quiz-choice.correct { color: var(--success); font-weight: 600; }
+.quiz-choice.chosen-wrong { color: var(--danger); text-decoration: line-through; }
+
+/* Widgets */
+.widget-canvas { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.readout { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; font-size: 0.92rem; }
+.arm-svg .grid-line { stroke: var(--border); stroke-width: 0.12; }
+.arm-svg .grid-axis { stroke: var(--text-muted); stroke-width: 0.25; }
+.arm-svg .link { stroke-linecap: round; stroke-width: 2.2; }
+.arm-svg .link-1 { stroke: var(--accent); }
+.arm-svg .link-2 { stroke: var(--accent-2); }
+.arm-svg .base { fill: var(--text-muted); }
+.arm-svg .joint { fill: var(--surface); stroke: var(--text); stroke-width: 0.5; }
+.arm-svg .hand { fill: var(--warning); stroke: var(--text); stroke-width: 0.4; }
+.arm-svg .reach { fill: var(--accent); opacity: 0.1; }
+.arm-svg .trail { fill: none; stroke: var(--warning); stroke-width: 0.6; stroke-linejoin: round; }
+.arm-svg .ghost { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 1.2 1; opacity: 0.7; }
+.arm-svg .triangle { fill: var(--accent-2); opacity: 0.12; }
+.arm-svg .r-line { stroke: var(--text-muted); stroke-width: 0.5; stroke-dasharray: 1 0.8; }
+.arm-svg .comp { stroke-width: 0.6; stroke-dasharray: 1 0.6; }
+.arm-svg .comp-x { stroke: var(--success); }
+.arm-svg .comp-y { stroke: var(--danger); }
+.arm-svg .vec { stroke: var(--accent-2); stroke-width: 0.7; }
+.arm-svg .angle-arc { fill: none; stroke-width: 0.45; }
+.arm-svg .angle-arc.a1 { stroke: var(--accent); }
+.arm-svg .angle-arc.a2 { stroke: var(--accent-2); }
+.arm-svg .extension { stroke: var(--text-muted); stroke-width: 0.25; stroke-dasharray: 0.6 0.6; }
+.arm-svg .svg-label { font-size: 2.2px; font-family: var(--font-mono); fill: var(--text); }
+.arm-svg .svg-label.a1 { fill: var(--accent); }
+.arm-svg .svg-label.a2 { fill: var(--accent-2); }
+.arm-svg .target circle { fill: none; stroke: var(--success); stroke-width: 0.5; }
+.arm-svg .target line { stroke: var(--success); stroke-width: 0.4; }
+.arm-svg .target.bad circle, .arm-svg .target.bad line { stroke: var(--danger); }
+
+/* Explainer */
+.explainer { display: grid; gap: 10px; }
+.explainer-stage { min-height: 300px; display: grid; place-items: center; background: var(--surface-2); border-radius: var(--radius); overflow: hidden; }
+.explainer-stage > svg { width: 100%; }
+.caption { font-size: 1.05rem; min-height: 3.2em; }
+.caption p { margin: 0; }
+.scene-progress { display: flex; gap: 4px; }
+.scene-progress > span { flex: 1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; position: relative; }
+.scene-progress > span.done { background: var(--accent); }
+.scene-progress .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.scene-title { text-align: center; padding: 24px; }
+.scene-title-icon { font-size: 3.5rem; line-height: 1; margin-bottom: 8px; }
+.faq { display: grid; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
+.faq-q { width: 100%; justify-content: flex-start; background: transparent; text-align: left; }
+.faq-a { padding: 6px 12px 2px 28px; }
+
+/* Skill Map */
+.skillmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+.skillmap svg { display: block; }
+.sm-col { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); fill: var(--text); font-size: 13px; }
+.sm-edge { fill: none; stroke: var(--text-muted); stroke-width: 1.2; opacity: 0.55; }
+.sm-arrowhead { fill: var(--text-muted); }
+.sm-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.sm-node.available rect { stroke: var(--accent); stroke-width: 2.5; }
+.sm-node.in-progress rect { stroke: var(--warning); stroke-width: 2.5; fill: var(--surface-2); }
+.sm-node.done rect { stroke: var(--success); stroke-width: 2.5; fill: var(--surface-2); }
+.sm-node.soon { opacity: 0.6; }
+.sm-node.locked rect { stroke-dasharray: 4 3; }
+.sm-node:focus-visible { outline: none; }
+.sm-node:focus-visible rect, .sm-node[role='link']:hover rect { stroke: var(--focus); stroke-width: 3; }
+.sm-label { display: flex; flex-direction: column; justify-content: center; height: 100%; font-size: 12px; line-height: 1.2; color: var(--text); font-family: var(--font-body); }
+.sm-label span { font-weight: 600; }
+.sm-label small { color: var(--text-muted); font-size: 10.5px; margin-top: 2px; }
+.sm-legend { margin-top: 8px; gap: 14px; }
+.sm-key i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; border: 2px solid var(--border); vertical-align: middle; }
+.sm-key.available i { border-color: var(--accent); }
+.sm-key.in-progress i { border-color: var(--warning); }
+.sm-key.done i { border-color: var(--success); }
+.sm-key.locked i { border-style: dashed; }
+.sm-key.soon i { opacity: 0.5; }
