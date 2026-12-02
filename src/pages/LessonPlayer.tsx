@@ -17,6 +17,7 @@ import { ProblemCard } from '@/lessons/ProblemCard';
 import { QuickCheck, quizScore } from '@/lessons/QuickCheck';
 import { SidekickSays } from '@/components/Volta';
 import { navigate } from '@/router';
+import { cardsForLesson } from '@/review/srs';
 
 const SECTIONS = ['Hook', 'Big picture', 'Analogy', 'Play & the maths', 'Worked example', 'Your turn', 'Real world', 'Go deeper', 'Quick check'];
 
@@ -52,6 +53,7 @@ export default function LessonPlayer({ lessonId }: { lessonId: string }) {
 function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explainer }) {
   const progress = useLessonProgress(lesson.id) ?? emptyLessonProgress();
   const updateLesson = useStore((s) => s.updateLesson);
+  const completeLesson = useStore((s) => s.completeLesson);
   const learner = useLearner();
   const section = Math.min(progress.section, SECTIONS.length - 1);
   const [scope, setScope] = useState<Record<string, number>>({});
@@ -192,7 +194,7 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
                   {progress.status !== 'done' ? (
                     <button
                       className="primary"
-                      onClick={() => updateLesson(lesson.id, (lp) => ({ ...lp, status: 'done', completedAt: new Date().toISOString() }))}
+                      onClick={() => completeLesson(lesson.id, cardsForLesson(lesson))}
                     >
                       Finish lesson
                     </button>

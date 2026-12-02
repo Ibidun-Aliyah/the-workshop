@@ -9,12 +9,16 @@ import { Home } from './pages/Home';
 import { Onboarding } from './pages/Onboarding';
 import { Settings } from './pages/Settings';
 import { WorkshopPreview } from './pages/WorkshopPreview';
+import { useBackfillReviewCards } from './review/useBackfill';
 
 // Lesson pages pull in KaTeX and mathjs, so they load only when a lesson opens.
 const LessonPlayer = lazy(() => import('./pages/LessonPlayer'));
+const Review = lazy(() => import('./pages/Review'));
+const Placement = lazy(() => import('./pages/Placement'));
 
 const NAV = [
   { path: '/', label: 'Home' },
+  { path: '/review', label: 'Review' },
   { path: '/workshop', label: 'Workshop' },
   { path: '/settings', label: 'Settings' },
 ];
@@ -25,6 +29,7 @@ export function App() {
   const learner = useLearner();
   const route = useRoute();
   useApplyTheme(settings.theme, settings.colorMode);
+  useBackfillReviewCards();
 
   // Wait until saved data has loaded, so we never show (or save over) a blank state.
   if (!hydrated) return <main className="muted">Loading your workshop…</main>;
@@ -35,6 +40,14 @@ export function App() {
   ) : parts[0] === 'lesson' && parts[1] ? (
     <Suspense fallback={<p className="muted">Loading lesson…</p>}>
       <LessonPlayer key={parts[1]} lessonId={parts[1]} />
+    </Suspense>
+  ) : route === '/review' ? (
+    <Suspense fallback={<p className="muted">Loading…</p>}>
+      <Review />
+    </Suspense>
+  ) : route === '/placement' ? (
+    <Suspense fallback={<p className="muted">Loading…</p>}>
+      <Placement />
     </Suspense>
   ) : route === '/settings' ? (
     <Settings />

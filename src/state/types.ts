@@ -6,6 +6,7 @@
  * turn it is. For now there is one learner.
  */
 import type { Course } from '@/content/schema';
+import type { CardState } from '@/review/srs';
 
 export type ThemeId = 'professional' | 'whimsy' | 'blueprint' | 'pitwall' | 'afrofuturist';
 export type QualityMode = 'low' | 'medium' | 'high';
@@ -61,6 +62,8 @@ export interface LessonProgress {
   /** Quick-check answers: question id → chosen option index. */
   quiz: Record<string, number>;
   completedAt?: string;
+  /** True if she skipped it by passing the placement check. */
+  placedOut?: boolean;
 }
 
 export interface Progress {
@@ -71,6 +74,10 @@ export interface Progress {
   studyDays: string[];
   /** Direct video links she pasted to replace a search link. Key: "lessonId:videoIndex". */
   videoLinks: Record<string, string>;
+  /** Spaced-review cards: card id → state (see src/review/srs.ts). */
+  review: Record<string, CardState>;
+  /** Tracks she has taken the placement check for. */
+  placementDone: string[];
 }
 
 export interface Learner {
@@ -85,7 +92,7 @@ export interface Learner {
 }
 
 /** Bump this when the saved shape changes, and add a step in migrate() (backup.ts). */
-export const DATA_VERSION = 3;
+export const DATA_VERSION = 4;
 
 export interface AppData {
   version: number;
