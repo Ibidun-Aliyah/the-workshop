@@ -1,0 +1,53 @@
+{
+ "id": "torque-explainer",
+ "title": "Torque: why distance matters",
+ "scenes": [
+  {
+   "id": "s1",
+   "visual": "lever",
+   "props": {
+    "anim": "distance"
+   },
+   "durationSec": 9,
+   "caption": "Same push, further from the hinge: more turning effect. Torque = distance × force.",
+   "faq": [
+    {
+     "q": "What are the units of torque?",
+     "a": "Newton-metres (N·m): a force in newtons times a distance in metres. Servo datasheets often use kg·cm instead; 1 kg·cm ≈ 0.098 N·m."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "visual": "lever",
+   "props": {
+    "anim": "angle"
+   },
+   "durationSec": 9,
+   "caption": "Tilt the push towards the bar and the torque shrinks. Only the green part, $F\\sin\\varphi$, turns it.",
+   "narration": "Tilt the push towards the bar and the torque shrinks. Only the green part, F sin phi, turns it.",
+   "faq": [
+    {
+     "q": "Where does the rest of the force go?",
+     "a": "The part along the bar pushes or pulls on the hinge itself. The hinge pushes back, so nothing turns from that part."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "visual": "lever",
+   "props": {
+    "anim": "servo"
+   },
+   "durationSec": 9,
+   "caption": "A weight hanging further out on a robot arm needs more holding torque from the motor: $\\tau = mgd$.",
+   "narration": "A weight hanging further out on a robot arm needs more holding torque from the motor. Torque equals m g d.",
+   "faq": [
+    {
+     "q": "What if the arm points straight up?",
+     "a": "Then the weight acts straight down along the arm, so the angle between the force and the arm is 0° and the holding torque is about zero. That's why arms are hardest to hold when level."
+    }
+   ]
+  }
+ ]
+}

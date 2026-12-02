@@ -1,0 +1,295 @@
+{
+ "id": "m-trig-rotation",
+ "track": "M",
+ "term": 1,
+ "title": "Trigonometry & rotation: turning angles into positions",
+ "prerequisites": [
+  "m-vectors"
+ ],
+ "courses": [
+  "computer-vision"
+ ],
+ "estimatedMinutes": 35,
+ "hook": "A ceiling fan blade, your phone screen flipping from portrait to landscape, a robot joint, a solar panel following the sun: they all **turn**. If you know the angle, where does a point end up? And after you turn it a bit more?\n\nThis lesson is the toolkit behind every robot arm, every 3D game and every image rotation in computer vision.",
+ "analogy": "Watch the tip of a ceiling-fan blade. It stays the same distance from the centre, but its position changes as it turns. Sometimes it's far to the right, sometimes straight ahead, sometimes to the left.\n\n**cos** answers \"how far across?\" and **sin** answers \"how far up?\" for a point on a circle. Think of standing under the fan at noon: the blade's shadow on the floor shows the across part, and that shadow changes length as the blade turns.",
+ "widget": {
+  "component": "unit-circle",
+  "props": {
+   "R": 0.1,
+   "theta": 30,
+   "alpha": 60
+  }
+ },
+ "mathSteps": [
+  {
+   "math": "x = R\\cos\\theta = [[R:2]]\\cos([[theta:0]]^\\circ) = [[x:4]]\\ \\text{m}",
+   "principle": "adjacent = hypotenuse × cos (SOH-CAH-TOA)"
+  },
+  {
+   "math": "y = R\\sin\\theta = [[R:2]]\\sin([[theta:0]]^\\circ) = [[y:4]]\\ \\text{m}",
+   "principle": "opposite = hypotenuse × sin",
+   "note": "Drag past 90°: x becomes negative (left of centre). Past 180°: y becomes negative too. The signs tell you the quadrant."
+  },
+  {
+   "math": "\\sqrt{x^2 + y^2} = \\sqrt{[[x:4]]^2 + [[y:4]]^2} = [[sqrt(x^2+y^2):3]]\\ \\text{m} = R",
+   "principle": "Pythagoras; cos²θ + sin²θ = 1"
+  },
+  {
+   "math": "\\theta = \\operatorname{atan2}(y, x) = [[atan2(y,x)*180/pi:1]]^\\circ",
+   "principle": "inverse tangent that knows the quadrant",
+   "note": "Going backwards: from (x, y) to the angle. This is exactly what the IK lesson used."
+  },
+  {
+   "math": "x' = x\\cos\\alpha - y\\sin\\alpha = [[x:4]]\\cos[[alpha:0]]^\\circ - [[y:4]]\\sin[[alpha:0]]^\\circ = [[xr:4]]\\ \\text{m}",
+   "principle": "rotation formula (from cos(θ+α) = cosθ cosα − sinθ sinα)"
+  },
+  {
+   "math": "y' = x\\sin\\alpha + y\\cos\\alpha = [[x:4]]\\sin[[alpha:0]]^\\circ + [[y:4]]\\cos[[alpha:0]]^\\circ = [[yr:4]]\\ \\text{m}",
+   "principle": "rotation formula (from sin(θ+α) = sinθ cosα + cosθ sinα)"
+  },
+  {
+   "math": "\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = \\begin{bmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix}",
+   "principle": "the same thing as a rotation matrix",
+   "note": "Robots, games and computer vision write rotations this way. Same maths, tidier package."
+  }
+ ],
+ "workedExample": {
+  "prompt": "A point sits on a circle of radius 0.10 m at θ = 30°. (a) Find its x and y. (b) Rotate it by α = 60°. Where does it go?",
+  "steps": [
+   {
+    "math": "x = 0.10\\cos 30^\\circ = 0.10 \\times 0.8660 = 0.0866\\ \\text{m}",
+    "principle": "adjacent = hypotenuse × cos"
+   },
+   {
+    "math": "y = 0.10\\sin 30^\\circ = 0.10 \\times 0.5 = 0.0500\\ \\text{m}",
+    "principle": "opposite = hypotenuse × sin"
+   },
+   {
+    "math": "x' = 0.0866\\cos 60^\\circ - 0.0500\\sin 60^\\circ = 0.0433 - 0.0433 = 0.0000\\ \\text{m}",
+    "principle": "rotation formula"
+   },
+   {
+    "math": "y' = 0.0866\\sin 60^\\circ + 0.0500\\cos 60^\\circ = 0.0750 + 0.0250 = 0.1000\\ \\text{m}",
+    "principle": "rotation formula"
+   },
+   {
+    "math": "30^\\circ + 60^\\circ = 90^\\circ \\Rightarrow (0,\\ 0.10)\\ \\checkmark",
+    "principle": "check: rotating adds angles"
+   }
+  ],
+  "answer": "(a) (0.0866 m, 0.0500 m). (b) It lands at (0, 0.10 m): straight up, at 90°. That makes sense, because 30° + 60° = 90°."
+ },
+ "yourTurn": [
+  {
+   "id": "tr-x",
+   "prompt": "A point is on a circle of radius R = {R} m at angle θ = {theta}°. **How far across (x) is it from the centre?**",
+   "params": {
+    "R": {
+     "min": 0.05,
+     "max": 0.2,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "theta": {
+     "min": 10,
+     "max": 80,
+     "step": 5,
+     "unit": "deg"
+    }
+   },
+   "answer": "R*cos(theta*pi/180)",
+   "unit": "m",
+   "tolerance": 0.02,
+   "absTolerance": 0.001,
+   "hints": [
+    "Across = the side next to the angle (adjacent). Which of sin, cos, tan gives the adjacent side?",
+    "CAH: cos = adjacent / hypotenuse, so adjacent = hypotenuse × cos θ. Here the hypotenuse is R.",
+    "x = R·cos θ = {R} × cos {theta}°."
+   ],
+   "solution": [
+    {
+     "math": "x = R\\cos\\theta = {R}\\cos{theta}^\\circ = {R} \\times [[cos(theta*pi/180):4]] = [[R*cos(theta*pi/180):4]]\\ \\text{m}",
+     "principle": "adjacent = hypotenuse × cos"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "R*sin(theta*pi/180)",
+     "explanation": "That's the up (y) part. Across uses cos."
+    },
+    {
+     "answer": "R*cos(theta)",
+     "explanation": "Your calculator seems to be in RADIAN mode. Switch it to DEG (degrees) and try again."
+    }
+   ]
+  },
+  {
+   "id": "tr-angle",
+   "prompt": "A point is at x = {x} m, y = {y} m from the centre. **What angle θ does it make with the x-axis?** (degrees)",
+   "params": {
+    "x": {
+     "min": 0.03,
+     "max": 0.15,
+     "step": 0.02,
+     "unit": "m"
+    },
+    "y": {
+     "min": 0.02,
+     "max": 0.14,
+     "step": 0.02,
+     "unit": "m"
+    }
+   },
+   "answer": "atan2(y, x)*180/pi",
+   "unit": "deg",
+   "tolerance": 0.01,
+   "absTolerance": 0.5,
+   "hints": [
+    "You know the opposite side (y) and the adjacent side (x). Which ratio uses those two?",
+    "TOA: tan θ = opposite / adjacent = y / x. Then undo tan with tan⁻¹ (or atan2(y, x)).",
+    "θ = tan⁻¹({y} / {x}) = tan⁻¹([[y/x:4]])."
+   ],
+   "solution": [
+    {
+     "math": "\\tan\\theta = \\dfrac{y}{x} = \\dfrac{{y}}{{x}} = [[y/x:4]]",
+     "principle": "tan = opposite / adjacent"
+    },
+    {
+     "math": "\\theta = \\tan^{-1}([[y/x:4]]) = [[atan2(y,x)*180/pi:2]]^\\circ",
+     "principle": "inverse tangent (x > 0, so plain tan⁻¹ is safe here)"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "atan2(x, y)*180/pi",
+     "explanation": "You did x / y. It's opposite over adjacent: y / x."
+    },
+    {
+     "answer": "atan2(y, x)",
+     "explanation": "That looks like radians. Multiply by 180/π, or set your calculator to DEG."
+    }
+   ]
+  },
+  {
+   "id": "tr-rot",
+   "prompt": "A point at x = {x} m, y = {y} m is rotated about the centre by α = {alpha}°. **What is its new height y′?**",
+   "params": {
+    "x": {
+     "min": 0.05,
+     "max": 0.12,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "y": {
+     "min": 0.01,
+     "max": 0.06,
+     "step": 0.01,
+     "unit": "m"
+    },
+    "alpha": {
+     "min": 20,
+     "max": 70,
+     "step": 10,
+     "unit": "deg"
+    }
+   },
+   "answer": "x*sin(alpha*pi/180) + y*cos(alpha*pi/180)",
+   "unit": "m",
+   "tolerance": 0.02,
+   "absTolerance": 0.001,
+   "hints": [
+    "Rotating moves the point round the circle. There's a ready-made formula for the new coordinates.",
+    "y′ = x·sin α + y·cos α (and x′ = x·cos α − y·sin α).",
+    "y′ = {x}·sin {alpha}° + {y}·cos {alpha}° = [[x*sin(alpha*pi/180):4]] + [[y*cos(alpha*pi/180):4]]."
+   ],
+   "solution": [
+    {
+     "math": "y' = x\\sin\\alpha + y\\cos\\alpha",
+     "principle": "rotation formula"
+    },
+    {
+     "math": "y' = {x}\\sin{alpha}^\\circ + {y}\\cos{alpha}^\\circ = [[x*sin(alpha*pi/180):4]] + [[y*cos(alpha*pi/180):4]] = [[x*sin(alpha*pi/180)+y*cos(alpha*pi/180):4]]\\ \\text{m}",
+     "principle": "substituting the numbers"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "x*cos(alpha*pi/180) - y*sin(alpha*pi/180)",
+     "explanation": "That's the new x′. For y′ use x·sin α + y·cos α."
+    },
+    {
+     "answer": "x*sin(alpha*pi/180) - y*cos(alpha*pi/180)",
+     "explanation": "Check the sign: y′ = x·sin α PLUS y·cos α."
+    }
+   ]
+  }
+ ],
+ "realWorld": {
+  "robotics": "Every joint of a robot arm is a rotation. Forward kinematics is just \"rotate, move along the link, rotate again\". Rotation matrices let a robot chain dozens of joints neatly.",
+  "power": "A solar panel facing the sun at an angle θ collects roughly cos θ of the sunlight it would get facing it head-on. At θ = 60° that's only half. That's why panel tilt and trackers matter in the Lagos sun.",
+  "motorsport": "Data engineers rotate sensor readings all the time: an accelerometer bolted at an angle measures \"tilted\" forces, and a rotation turns them back into forward and sideways g-forces on the vehicle."
+ },
+ "explainerId": "trig-explainer",
+ "videos": [
+  {
+   "channel": "YouTube search",
+   "topic": "The unit circle: sin and cos visually",
+   "searchQuery": "unit circle sine cosine explained visually"
+  },
+  {
+   "channel": "3Blue1Brown",
+   "topic": "Linear transformations and matrices",
+   "searchQuery": "3Blue1Brown linear transformations and matrices"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "question": "A point on a circle of radius 10 cm is at θ = 90°. Where is it?",
+   "choices": [
+    "(10 cm, 0)",
+    "(0, 10 cm)",
+    "(7.07 cm, 7.07 cm)",
+    "(0, 0)"
+   ],
+   "correctIndex": 1,
+   "explanation": "cos 90° = 0 and sin 90° = 1, so x = 0 and y = 10 cm: straight up."
+  },
+  {
+   "id": "q2",
+   "question": "What is $\\cos^2\\theta + \\sin^2\\theta$ for any angle?",
+   "choices": [
+    "0",
+    "It depends on θ",
+    "1",
+    "2"
+   ],
+   "correctIndex": 2,
+   "explanation": "Pythagoras on a circle of radius 1: x² + y² = 1² always."
+  },
+  {
+   "id": "q3",
+   "question": "When you rotate a point about the centre, what stays the same?",
+   "choices": [
+    "Its x coordinate",
+    "Its angle",
+    "Its y coordinate",
+    "Its distance from the centre"
+   ],
+   "correctIndex": 3,
+   "explanation": "Rotation moves the point around the circle; the radius doesn't change."
+  },
+  {
+   "id": "q4",
+   "question": "A point is at x = −3, y = 3. Which angle is right?",
+   "choices": [
+    "−45°",
+    "45°",
+    "135°",
+    "225°"
+   ],
+   "correctIndex": 2,
+   "explanation": "It's up and to the left (second quadrant): 135°. tan⁻¹(3/−3) on a calculator gives −45°, which is wrong. atan2(3, −3) gives 135°."
+  }
+ ]
+}

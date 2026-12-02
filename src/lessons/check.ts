@@ -106,6 +106,8 @@ export function normaliseInput(raw: string): string {
     .replace(/Ω/g, 'ohm')
     .replace(/µ/g, 'u')
     .replace(/\bNm\b/g, 'N m')
+    .replace(/(\d|\s)mins?\b/g, '$1 minute') // "min" is a function name in mathjs
+    .replace(/(\d|\s)hrs?\b/g, '$1 hour')
     .replace(/²/g, '^2');
 }
 

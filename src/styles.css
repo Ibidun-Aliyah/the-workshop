@@ -402,3 +402,19 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 .sm-key.done i { border-color: var(--success); }
 .sm-key.locked i { border-style: dashed; }
 .sm-key.soon i { opacity: 0.5; }
+
+/* Phase 1b widgets */
+.arm-svg .circle-path { fill: none; stroke: var(--text-muted); stroke-width: 0.3; stroke-dasharray: 1 0.8; }
+.arm-svg .lever-bar { fill: var(--accent); }
+.arm-svg .dim-line { stroke: var(--text-muted); stroke-width: 0.4; }
+.arm-svg .force { stroke: var(--danger); stroke-width: 1; }
+.arm-svg .force-perp { stroke: var(--success); stroke-width: 0.8; stroke-dasharray: 1.2 0.8; }
+.circuit .wire, .arm-svg .wire { fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linejoin: round; }
+.circuit .cell-long { stroke: var(--text); stroke-width: 2; }
+.circuit .cell-short { stroke: var(--text); stroke-width: 4; }
+.circuit .resistor { fill: none; stroke: var(--accent-2); stroke-width: 2; stroke-linejoin: round; }
+.circuit .resistor.hot { stroke: var(--danger); filter: drop-shadow(0 0 2px var(--danger)); }
+.circuit .meter { stroke: var(--text); stroke-width: 1.2; }
+.circuit .charge { fill: var(--warning); }
+.arm-svg .batt-case { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.arm-svg .load { fill: var(--warning); stroke: var(--text); stroke-width: 1; }

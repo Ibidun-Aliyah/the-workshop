@@ -1,0 +1,251 @@
+{
+ "id": "e-ohm-power",
+ "track": "E",
+ "term": 1,
+ "title": "Ohm's law & power: volts, amps, ohms and watts",
+ "prerequisites": [],
+ "courses": [
+  "machine-power-drives",
+  "sensors-actuators"
+ ],
+ "estimatedMinutes": 35,
+ "hook": "Your phone charger says **5 V 2 A**. Your inverter says **1000 W**. A thin extension cable gets warm when you plug in an iron. What do these numbers actually mean, and why does the cable heat up?\n\nThree simple equations explain all of it.",
+ "analogy": "Think of the overhead water tank on a Lagos house.\n- **Voltage** is like the water pressure from the tank's height: how hard the water is pushed.\n- **Current** is how much water flows per second.\n- **Resistance** is how narrow the pipe is.\n\nMore pressure means more flow. A narrower pipe means less flow. **Power** is how much work the water does each second, like turning a small water wheel.",
+ "widget": {
+  "component": "circuit",
+  "props": {
+   "V": 12,
+   "R": 100
+  }
+ },
+ "mathSteps": [
+  {
+   "math": "I = \\dfrac{V}{R} = \\dfrac{[[V:1]]}{[[R]]} = [[I:4]]\\ \\text{A}",
+   "principle": "Ohm's law"
+  },
+  {
+   "math": "P = V I = [[V:1]] \\times [[I:4]] = [[P:3]]\\ \\text{W}",
+   "principle": "power = voltage × current"
+  },
+  {
+   "math": "P = I^2 R = [[I:4]]^2 \\times [[R]] = [[I^2*R:3]]\\ \\text{W}",
+   "principle": "substituting V = IR into P = VI",
+   "note": "This version shows why cables heat up: heat grows with current SQUARED. Double the current, four times the heat."
+  },
+  {
+   "math": "P = \\dfrac{V^2}{R} = \\dfrac{[[V:1]]^2}{[[R]]} = [[V^2/R:3]]\\ \\text{W}",
+   "principle": "substituting I = V/R into P = VI",
+   "note": "All three power formulas give the same answer. Pick whichever uses the numbers you know."
+  }
+ ],
+ "workedExample": {
+  "prompt": "A 12 V LED strip for your room draws 1.5 A. (a) What resistance does it behave like? (b) What power does it use? (c) How much energy over a 5-hour evening?",
+  "steps": [
+   {
+    "math": "R = \\dfrac{V}{I} = \\dfrac{12}{1.5} = 8\\ \\Omega",
+    "principle": "Ohm's law rearranged"
+   },
+   {
+    "math": "P = V I = 12 \\times 1.5 = 18\\ \\text{W}",
+    "principle": "power = voltage × current"
+   },
+   {
+    "math": "E = P t = 18\\ \\text{W} \\times 5\\ \\text{h} = 90\\ \\text{Wh}",
+    "principle": "energy = power × time"
+   }
+  ],
+  "answer": "8 Ω, 18 W, and 90 Wh for the evening. You'll use Wh in the batteries lesson: a battery must store at least 90 Wh (plus losses) to run this strip through a 5-hour power cut."
+ },
+ "yourTurn": [
+  {
+   "id": "ohm-i",
+   "prompt": "A {V} V supply is connected across a {R} Ω resistor. **What current flows?**",
+   "params": {
+    "V": {
+     "min": 3,
+     "max": 24,
+     "step": 1,
+     "unit": "V"
+    },
+    "R": {
+     "min": 10,
+     "max": 470,
+     "step": 10,
+     "unit": "ohm"
+    }
+   },
+   "answer": "V/R",
+   "unit": "A",
+   "tolerance": 0.02,
+   "hints": [
+    "Which law links voltage, current and resistance?",
+    "Ohm's law: V = I·R. Rearrange to get I on its own.",
+    "I = V / R = {V} / {R}. You can answer in A or mA (1 A = 1000 mA)."
+   ],
+   "solution": [
+    {
+     "math": "I = \\dfrac{V}{R} = \\dfrac{{V}}{{R}} = [[V/R:4]]\\ \\text{A} = [[1000*V/R:1]]\\ \\text{mA}",
+     "principle": "Ohm's law"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "V*R",
+     "explanation": "V = I·R, so I = V ÷ R. You multiplied."
+    },
+    {
+     "answer": "R/V",
+     "explanation": "Upside down: I = V ÷ R (voltage on top)."
+    }
+   ]
+  },
+  {
+   "id": "ohm-p",
+   "prompt": "A fan runs from {V} V and draws {I} A. **How much power does it use?**",
+   "params": {
+    "V": {
+     "min": 5,
+     "max": 24,
+     "step": 1,
+     "unit": "V"
+    },
+    "I": {
+     "min": 1.5,
+     "max": 6,
+     "step": 0.5,
+     "unit": "A"
+    }
+   },
+   "answer": "V*I",
+   "unit": "W",
+   "tolerance": 0.02,
+   "hints": [
+    "Power links voltage and current directly.",
+    "P = V × I.",
+    "P = {V} × {I}."
+   ],
+   "solution": [
+    {
+     "math": "P = VI = {V} \\times {I} = [[V*I:2]]\\ \\text{W}",
+     "principle": "power = voltage × current"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "V/I",
+     "explanation": "That gives the resistance (in Ω), not the power. Power = V × I."
+    }
+   ]
+  },
+  {
+   "id": "ohm-cable",
+   "prompt": "An extension cable has a total resistance of {R} Ω. A pressing iron draws {I} A through it. **How much power is wasted as heat in the cable?**",
+   "params": {
+    "I": {
+     "min": 2,
+     "max": 20,
+     "step": 1,
+     "unit": "A"
+    },
+    "R": {
+     "min": 0.05,
+     "max": 0.5,
+     "step": 0.05,
+     "unit": "ohm"
+    }
+   },
+   "answer": "I^2*R",
+   "unit": "W",
+   "tolerance": 0.02,
+   "hints": [
+    "You know the current through the cable and its resistance, but not the voltage across it. Which power formula uses I and R?",
+    "P = I²·R (from P = V·I with V = I·R).",
+    "P = {I}² × {R} = [[I^2:0]] × {R}."
+   ],
+   "solution": [
+    {
+     "math": "P = I^2 R = {I}^2 \\times {R} = [[I^2:0]] \\times {R} = [[I^2*R:2]]\\ \\text{W}",
+     "principle": "P = I²R"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "I*R",
+     "explanation": "I × R is the voltage dropped across the cable (in volts). For power, P = I² × R."
+    },
+    {
+     "answer": "I*R^2",
+     "explanation": "Square the current, not the resistance: P = I²R."
+    }
+   ]
+  }
+ ],
+ "realWorld": {
+  "robotics": "Every robot design starts with a power budget: add up V × I for each motor and board to size the battery and wires. Ohm's law also sets the resistor for every LED and sensor.",
+  "power": "Your home inverter's \"1000 W\" is the most power it can deliver. P = V·I tells you a 12 V battery must then supply about 83 A, plus losses, which is why inverter battery cables are so thick: P = I²R heat in a thin cable would be wasted, or dangerous.",
+  "motorsport": "Electric race cars run at hundreds of volts, and here's why: for the same power, higher voltage means lower current (P = V·I), and lower current means far less I²R heat in the cables."
+ },
+ "explainerId": "ohm-explainer",
+ "videos": [
+  {
+   "channel": "The Engineering Mindset",
+   "topic": "Ohm's law explained",
+   "searchQuery": "The Engineering Mindset ohm's law explained"
+  },
+  {
+   "channel": "GreatScott!",
+   "topic": "Electronic Basics: Ohm's law and power",
+   "searchQuery": "GreatScott electronic basics ohm law"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "question": "Your phone charger is 5 V, 2 A. What's its power?",
+   "choices": [
+    "2.5 W",
+    "7 W",
+    "10 W",
+    "3 W"
+   ],
+   "correctIndex": 2,
+   "explanation": "P = V × I = 5 × 2 = 10 W."
+  },
+  {
+   "id": "q2",
+   "question": "Keep the voltage the same and double the resistance. The current:",
+   "choices": [
+    "Doubles",
+    "Halves",
+    "Stays the same",
+    "Quadruples"
+   ],
+   "correctIndex": 1,
+   "explanation": "I = V/R: R on the bottom doubles, so I halves."
+  },
+  {
+   "id": "q3",
+   "question": "Double the current through a cable. The heat wasted in it:",
+   "choices": [
+    "Doubles",
+    "Halves",
+    "Stays the same",
+    "Is four times bigger"
+   ],
+   "correctIndex": 3,
+   "explanation": "P = I²R: (2I)² = 4I²."
+  },
+  {
+   "id": "q4",
+   "question": "In the water-tank picture, voltage is most like:",
+   "choices": [
+    "The water pressure from the tank's height",
+    "How much water flows per second",
+    "How narrow the pipe is",
+    "How big the tank is"
+   ],
+   "correctIndex": 0,
+   "explanation": "Voltage is the push. Current is the flow. Resistance is the narrowness of the pipe."
+  }
+ ]
+}

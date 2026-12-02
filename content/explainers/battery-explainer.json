@@ -1,0 +1,60 @@
+{
+ "id": "battery-explainer",
+ "title": "How much is in a battery?",
+ "scenes": [
+  {
+   "id": "s1",
+   "visual": "battery",
+   "props": {
+    "anim": "drain",
+    "dod": 1,
+    "rating": "12 V · 100 Ah = 1200 Wh",
+    "load": 120
+   },
+   "durationSec": 9,
+   "caption": "Energy in a battery = volts × amp-hours. 12 V × 100 Ah = 1200 Wh. A 120 W load would empty it in about 10 hours.",
+   "faq": [
+    {
+     "q": "Why multiply volts by amp-hours?",
+     "a": "Power = V × I, and energy = power × time, so energy = V × (I × time) = V × Ah. That gives watt-hours."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "visual": "battery",
+   "props": {
+    "anim": "drain",
+    "dod": 0.5,
+    "rating": "12 V · 100 Ah (lead-acid)",
+    "load": 120
+   },
+   "durationSec": 9,
+   "caption": "But lead-acid batteries last much longer if you only use about half. Stop at the dashed line, and you have about half the hours.",
+   "faq": [
+    {
+     "q": "Do lithium batteries have the same limit?",
+     "a": "Lithium (LiFePO₄) batteries handle deeper discharges well, often 80–90%. That's one reason they're popular for solar systems even though they cost more."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "visual": "battery",
+   "props": {
+    "anim": "fast",
+    "dod": 1,
+    "rating": "5 Ah drone pack",
+    "load": 1200
+   },
+   "durationSec": 8,
+   "caption": "C-rate: drawing a big current from a small battery drains it fast. Current ÷ capacity tells you how hard you're pushing it.",
+   "faq": [
+    {
+     "q": "What happens at very high C-rates?",
+     "a": "The battery heats up, its voltage sags, and you get less total energy out. Every battery's datasheet lists its maximum safe C-rate."
+    }
+   ]
+  }
+ ]
+}

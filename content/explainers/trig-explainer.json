@@ -1,0 +1,57 @@
+{
+ "id": "trig-explainer",
+ "title": "Sin, cos and rotation",
+ "scenes": [
+  {
+   "id": "s1",
+   "visual": "circle",
+   "props": {
+    "anim": "sweep"
+   },
+   "durationSec": 9,
+   "caption": "A point travels round a circle. Green shows how far **across** it is, red shows how far **up**.",
+   "faq": [
+    {
+     "q": "Why a circle?",
+     "a": "Anything that turns about a centre (a fan, a joint, a wheel) moves on a circle. Its distance from the centre stays the same; only the angle changes."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "visual": "circle",
+   "props": {
+    "anim": "fixed"
+   },
+   "durationSec": 8,
+   "caption": "Across = $R\\cos\\theta$, up = $R\\sin\\theta$. That's SOH-CAH-TOA on a triangle inside the circle.",
+   "narration": "Across equals R cos theta. Up equals R sin theta. That's SOH CAH TOA on a triangle inside the circle.",
+   "faq": [
+    {
+     "q": "What does SOH-CAH-TOA stand for?",
+     "a": "Sin = Opposite/Hypotenuse, Cos = Adjacent/Hypotenuse, Tan = Opposite/Adjacent. Here the hypotenuse is the radius R."
+    },
+    {
+     "q": "What about angles bigger than 90°?",
+     "a": "The same formulas still work. cos and sin just turn negative in the quadrants where the point is left of or below the centre."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "visual": "circle",
+   "props": {
+    "anim": "rotate"
+   },
+   "durationSec": 9,
+   "caption": "Rotating a point by α just adds α to its angle. The rotation formulas (or a rotation matrix) give the new x′ and y′.",
+   "narration": "Rotating a point by alpha just adds alpha to its angle. The rotation formulas, or a rotation matrix, give the new position.",
+   "faq": [
+    {
+     "q": "Why not just add α to θ and use cos and sin again?",
+     "a": "You can, if you know θ! The rotation formulas let you rotate when you only have x and y, which is what sensors and cameras give you."
+    }
+   ]
+  }
+ ]
+}

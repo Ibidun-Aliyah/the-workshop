@@ -1,0 +1,53 @@
+{
+ "id": "ohm-explainer",
+ "title": "Volts, amps and watts",
+ "scenes": [
+  {
+   "id": "s1",
+   "visual": "circuit",
+   "props": {
+    "anim": "flow"
+   },
+   "durationSec": 8,
+   "caption": "The battery pushes charge round the loop. The dots show the current, and the ammeter on the right measures it.",
+   "faq": [
+    {
+     "q": "Do the electrons really move that fast?",
+     "a": "No. The dots are a picture of the flow rate. Real electrons drift slowly, but the push travels round the loop almost instantly, which is why a light comes on straight away."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "visual": "circuit",
+   "props": {
+    "anim": "voltage"
+   },
+   "durationSec": 9,
+   "caption": "Double the voltage (more push) and the current doubles: $I = V/R$.",
+   "narration": "Double the voltage, more push, and the current doubles. I equals V over R.",
+   "faq": [
+    {
+     "q": "Is this true for everything?",
+     "a": "It's exact for resistors. Things like LEDs and motors don't follow it simply, but Ohm's law is still the starting point for working them out."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "visual": "circuit",
+   "props": {
+    "anim": "heat"
+   },
+   "durationSec": 9,
+   "caption": "Make the resistance tiny and the current shoots up, and so does the heat: $P = I^2R$. That's how cables and resistors burn.",
+   "narration": "Make the resistance tiny and the current shoots up, and so does the heat. P equals I squared R. That's how cables and resistors burn.",
+   "faq": [
+    {
+     "q": "What's 'magic smoke'?",
+     "a": "An engineers' joke: components seem to run on smoke, because once it comes out they stop working. It usually means too much I²R heat."
+    }
+   ]
+  }
+ ]
+}

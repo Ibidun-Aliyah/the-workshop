@@ -1,0 +1,295 @@
+{
+ "id": "e-batteries",
+ "track": "E",
+ "term": 1,
+ "title": "Batteries: Ah, Wh and C-rate",
+ "prerequisites": [
+  "e-ohm-power"
+ ],
+ "courses": [
+  "machine-power-drives"
+ ],
+ "estimatedMinutes": 40,
+ "hook": "A powerbank says **20,000 mAh**. Your phone battery is **4,000 mAh**. So it charges your phone 5 times, right? It doesn't. You'll get closer to 4.\n\nAnd how long will a 12 V, 100 Ah inverter battery run your fan, TV and lights in a power cut? Let's find out, properly.",
+ "analogy": "Back to the overhead water tank:\n- **Ah (amp-hours)** is like the number of litres in the tank.\n- **V (volts)** is like how high the tank sits.\n- **Wh (watt-hours)**, the real energy, is litres × height. A small tank up high can hold as much useful energy as a big tank on the ground.\n- **C-rate** is how fast you drain it compared to its size. **1C** empties it in 1 hour; **0.5C** takes 2 hours.\n- **Depth of discharge (DoD)**: you shouldn't drain some tanks to the very bottom. Lead-acid inverter batteries last much longer if you only use about half.",
+ "widget": {
+  "component": "battery",
+  "props": {
+   "V": 12,
+   "Ah": 100,
+   "P": 150,
+   "dod": 0.5,
+   "eff": 0.85
+  }
+ },
+ "mathSteps": [
+  {
+   "math": "E = V \\times Q = [[V:1]] \\times [[Ah]] = [[Wh:0]]\\ \\text{Wh}",
+   "principle": "energy = voltage × charge"
+  },
+  {
+   "math": "E_{usable} = E \\times \\text{DoD} \\times \\eta = [[Wh:0]] \\times [[dod:2]] \\times [[eff:2]] = [[usable:0]]\\ \\text{Wh}",
+   "principle": "only part of the energy is safely usable, and the inverter loses some (η = efficiency)"
+  },
+  {
+   "math": "t = \\dfrac{E_{usable}}{P} = \\dfrac{[[usable:0]]}{[[P]]} = [[hours:2]]\\ \\text{h}",
+   "principle": "time = energy ÷ power"
+  },
+  {
+   "math": "I = \\dfrac{P}{\\eta V} = \\dfrac{[[P]]}{[[eff:2]] \\times [[V:1]]} = [[I:2]]\\ \\text{A}",
+   "principle": "power = voltage × current, plus inverter losses"
+  },
+  {
+   "math": "\\text{C-rate} = \\dfrac{I}{Q} = \\dfrac{[[I:2]]}{[[Ah]]} = [[C:3]]\\ \\text{C}",
+   "principle": "current compared to capacity",
+   "note": "Lead-acid batteries prefer gentle rates (around 0.1C to 0.2C). Draining faster gives you less than the label's Ah."
+  }
+ ],
+ "workedExample": {
+  "prompt": "A powerbank has 20,000 mAh of 3.7 V cells. A phone battery is 4,000 mAh at 3.85 V. Assume the powerbank delivers about 80% of its energy to the phone (the rest is lost as heat in conversion and charging). How many full charges?",
+  "steps": [
+   {
+    "math": "Q = 20{,}000\\ \\text{mAh} = 20\\ \\text{Ah}",
+    "principle": "unit conversion: 1000 mAh = 1 Ah"
+   },
+   {
+    "math": "E_{bank} = 3.7 \\times 20 = 74\\ \\text{Wh}",
+    "principle": "energy = voltage × charge"
+   },
+   {
+    "math": "E_{phone} = 3.85 \\times 4 = 15.4\\ \\text{Wh}",
+    "principle": "energy = voltage × charge"
+   },
+   {
+    "math": "E_{delivered} = 74 \\times 0.80 = 59.2\\ \\text{Wh}",
+    "principle": "efficiency: energy out = energy in × η"
+   },
+   {
+    "math": "\\text{charges} = \\dfrac{59.2}{15.4} = 3.8",
+    "principle": "dividing energy by energy per charge"
+   }
+  ],
+  "answer": "About 3.8 full charges, not 5. Comparing mAh directly ignores the voltages and the losses. Always compare Wh. (Real-world powerbank efficiency varies, often 60–90%.)"
+ },
+ "yourTurn": [
+  {
+   "id": "bat-wh",
+   "prompt": "A battery is rated {mAh} mAh at {V} V. **How much energy does it store, in Wh?**",
+   "params": {
+    "mAh": {
+     "min": 2000,
+     "max": 20000,
+     "step": 1000,
+     "unit": "mAh"
+    },
+    "V": {
+     "min": 3.6,
+     "max": 3.85,
+     "step": 0.05,
+     "unit": "V"
+    }
+   },
+   "answer": "mAh/1000*V",
+   "unit": "Wh",
+   "tolerance": 0.02,
+   "hints": [
+    "Energy = voltage × charge. But watch the units of the charge.",
+    "First convert mAh to Ah (divide by 1000). Then Wh = V × Ah.",
+    "{mAh} mAh = [[mAh/1000:2]] Ah, so E = {V} × [[mAh/1000:2]]."
+   ],
+   "solution": [
+    {
+     "math": "Q = {mAh}\\ \\text{mAh} = [[mAh/1000:2]]\\ \\text{Ah}",
+     "principle": "unit conversion: ÷ 1000"
+    },
+    {
+     "math": "E = VQ = {V} \\times [[mAh/1000:2]] = [[mAh/1000*V:2]]\\ \\text{Wh}",
+     "principle": "energy = voltage × charge"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "mAh*V",
+     "explanation": "You multiplied by mAh directly. Convert to Ah first (divide by 1000)."
+    }
+   ]
+  },
+  {
+   "id": "bat-runtime",
+   "prompt": "Your home backup is a {V} V, {Ah} Ah battery. You only use {dod} of its capacity (to make it last longer), and the inverter is 85% efficient. During a power cut you run {P} W of fan, TV and lights. **How long will it last?** (hours)",
+   "params": {
+    "V": {
+     "min": 12,
+     "max": 24,
+     "step": 12,
+     "unit": "V"
+    },
+    "Ah": {
+     "min": 50,
+     "max": 200,
+     "step": 50,
+     "unit": "Ah"
+    },
+    "dod": {
+     "min": 0.5,
+     "max": 0.8,
+     "step": 0.1,
+     "unit": ""
+    },
+    "P": {
+     "min": 100,
+     "max": 600,
+     "step": 50,
+     "unit": "W"
+    }
+   },
+   "answer": "V*Ah*dod*0.85/P",
+   "unit": "h",
+   "tolerance": 0.02,
+   "hints": [
+    "Find the total energy first, then how much you can actually use, then divide by the power.",
+    "E = V × Ah. Usable = E × DoD × 0.85. Time = usable ÷ P.",
+    "E = {V} × {Ah} = [[V*Ah]] Wh. Usable = [[V*Ah]] × {dod} × 0.85 = [[V*Ah*dod*0.85:1]] Wh. Now divide by {P} W."
+   ],
+   "solution": [
+    {
+     "math": "E = VQ = {V} \\times {Ah} = [[V*Ah]]\\ \\text{Wh}",
+     "principle": "energy = voltage × charge"
+    },
+    {
+     "math": "E_{usable} = [[V*Ah]] \\times {dod} \\times 0.85 = [[V*Ah*dod*0.85:1]]\\ \\text{Wh}",
+     "principle": "depth of discharge and efficiency"
+    },
+    {
+     "math": "t = \\dfrac{[[V*Ah*dod*0.85:1]]}{{P}} = [[V*Ah*dod*0.85/P:2]]\\ \\text{h}",
+     "principle": "time = energy ÷ power"
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "V*Ah/P",
+     "explanation": "That uses the whole battery with no losses. Multiply by the DoD and the 85% efficiency too."
+    },
+    {
+     "answer": "V*Ah*dod/P",
+     "explanation": "Nearly! You forgot the inverter's 85% efficiency."
+    },
+    {
+     "answer": "V*Ah*0.85/P",
+     "explanation": "Nearly! You forgot to use only the allowed fraction (DoD) of the battery."
+    }
+   ]
+  },
+  {
+   "id": "bat-c",
+   "prompt": "A {Ah} Ah battery supplies {I} A. **What C-rate is that?** (a number, no unit)",
+   "params": {
+    "Ah": {
+     "min": 2,
+     "max": 10,
+     "step": 1,
+     "unit": "Ah"
+    },
+    "I": {
+     "min": 1,
+     "max": 20,
+     "step": 1,
+     "unit": "A"
+    }
+   },
+   "answer": "I/Ah",
+   "unit": "",
+   "tolerance": 0.02,
+   "hints": [
+    "C-rate compares the current to the battery's capacity.",
+    "C-rate = current (A) ÷ capacity (Ah). 1C would empty it in about 1 hour.",
+    "C-rate = {I} / {Ah}."
+   ],
+   "solution": [
+    {
+     "math": "\\text{C-rate} = \\dfrac{I}{Q} = \\dfrac{{I}}{{Ah}} = [[I/Ah:3]]",
+     "principle": "definition of C-rate"
+    },
+    {
+     "math": "t \\approx \\dfrac{1}{[[I/Ah:3]]} = [[Ah/I:2]]\\ \\text{h}",
+     "principle": "a C-rate of c empties a full battery in about 1/c hours",
+     "note": "Roughly: real batteries give a bit less at high C-rates."
+    }
+   ],
+   "commonMistakes": [
+    {
+     "answer": "Ah/I",
+     "explanation": "Upside down: C-rate = current ÷ capacity. (Ah ÷ I is roughly how many hours it lasts.)"
+    }
+   ]
+  }
+ ],
+ "realWorld": {
+  "robotics": "A robot's battery is sized from its power budget: total watts × hours needed ÷ (DoD × efficiency). The C-rate check makes sure the battery can deliver the motors' peak current without overheating.",
+  "power": "This is exactly how you size your home inverter backup and solar powerbank: list the loads in W, decide how many hours you need through a power cut, then work back to the Wh and Ah to buy. Your battery-monitor project will measure these numbers for real.",
+  "motorsport": "Electric race series cap the energy a car may use. Engineers plan every lap in Wh: how much the battery can give, how hard to push, and how much to recover by braking. High C-rates in races also make batteries hot, which you'll meet in the thermal lessons."
+ },
+ "explainerId": "battery-explainer",
+ "videos": [
+  {
+   "channel": "The Engineering Mindset",
+   "topic": "Battery capacity, amp-hours and watt-hours",
+   "searchQuery": "The Engineering Mindset battery amp hours watt hours"
+  },
+  {
+   "channel": "GreatScott!",
+   "topic": "Lithium-ion battery basics",
+   "searchQuery": "GreatScott lithium ion battery basics"
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "question": "Which number tells you the real energy a battery stores?",
+   "choices": [
+    "mAh",
+    "Wh",
+    "V",
+    "A"
+   ],
+   "correctIndex": 1,
+   "explanation": "Wh = V × Ah. mAh alone ignores the voltage, so batteries with different voltages can't be compared by mAh."
+  },
+  {
+   "id": "q2",
+   "question": "A 10 Ah battery supplies 5 A. Its C-rate is:",
+   "choices": [
+    "2C",
+    "50C",
+    "0.5C",
+    "5C"
+   ],
+   "correctIndex": 2,
+   "explanation": "5 A ÷ 10 Ah = 0.5C. It would last about 2 hours."
+  },
+  {
+   "id": "q3",
+   "question": "Why only use about 50% of a lead-acid inverter battery?",
+   "choices": [
+    "The other half is empty",
+    "Deep discharges shorten its life a lot",
+    "It's the law",
+    "The inverter can't read past 50%"
+   ],
+   "correctIndex": 1,
+   "explanation": "Lead-acid batteries wear out much faster if they're regularly drained deeply. Limiting the depth of discharge buys you many more cycles."
+  },
+  {
+   "id": "q4",
+   "question": "A 12 V, 100 Ah battery runs a 120 W load (no losses, full discharge). Roughly how long?",
+   "choices": [
+    "10 h",
+    "1.2 h",
+    "100 h",
+    "0.83 h"
+   ],
+   "correctIndex": 0,
+   "explanation": "12 × 100 = 1200 Wh; 1200 ÷ 120 = 10 h. With DoD and losses, much less in real life."
+  }
+ ]
+}

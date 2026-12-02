@@ -6,6 +6,10 @@
 import type { ComponentType } from 'react';
 import { ArmSvg } from '@/widgets/ArmSvg';
 import { forwardKinematics, inverseKinematics, rad, type Point } from '@/lib/kinematics/twoLink';
+import { CircleSvg } from '@/widgets/CircleSvg';
+import { LeverSvg } from '@/widgets/LeverSvg';
+import { CircuitSvg } from '@/widgets/CircuitSvg';
+import { BatterySvg } from '@/widgets/BatterySvg';
 
 export interface SceneProps {
   t: number;
@@ -129,8 +133,55 @@ function ArmScene({ t, props = {} }: SceneProps) {
   return <ArmSvg L1={L1} L2={L2} t1={t1} t2={t2} view={view} height={300} {...extra} />;
 }
 
+function CircleScene({ t, props = {} }: SceneProps) {
+  const anim = (props.anim as string) ?? 'sweep';
+  if (anim === 'rotate') return <CircleSvg R={0.1} theta={rad(30)} alpha={rad(60 * ease(t * 1.3))} showRotated showTriangle={false} />;
+  if (anim === 'fixed') return <CircleSvg R={0.1} theta={rad(30)} />;
+  return <CircleSvg R={0.1} theta={rad(360 * t)} />;
+}
+
+function LeverScene({ t, props = {} }: SceneProps) {
+  const anim = (props.anim as string) ?? 'distance';
+  if (anim === 'angle') return <LeverSvg L={0.3} r={0.25} F={30} phi={rad(90 - 85 * ease(t * 1.2))} />;
+  if (anim === 'servo') return <LeverSvg L={0.3} r={0.05 + 0.2 * ease(t * 1.2)} F={20} phi={rad(90)} />;
+  return <LeverSvg L={0.3} r={0.05 + 0.22 * ease(t * 1.2)} F={30} phi={rad(90)} />;
+}
+
+function CircuitScene({ t, props = {} }: SceneProps) {
+  const anim = (props.anim as string) ?? 'flow';
+  let V = 12;
+  let R = 100;
+  if (anim === 'voltage') V = 6 + 6 * ease(t * 1.3);
+  if (anim === 'resistance') R = 100 - 90 * ease(t * 1.3);
+  if (anim === 'heat') R = 10 - 8 * ease(t * 1.3);
+  const I = V / R;
+  return <CircuitSvg V={V} R={R} I={I} P={V * I} phase={(t * (2 + I * 4)) % 1} hot={V * I > 5} height={280} />;
+}
+
+function BatteryScene({ t, props = {} }: SceneProps) {
+  const anim = (props.anim as string) ?? 'drain';
+  const dod = (props.dod as number) ?? 1;
+  const fast = anim === 'fast';
+  const level = 1 - dod * Math.min(1, ease(t * 1.1));
+  const hours = fast ? 0.5 : 10;
+  return (
+    <BatterySvg
+      level={level}
+      dod={dod}
+      rating={(props.rating as string) ?? '12 V · 100 Ah'}
+      load={(props.load as number) ?? (fast ? 1200 : 60)}
+      status={`${(hours * Math.min(1, ease(t * 1.1))).toFixed(1)} h`}
+      height={280}
+    />
+  );
+}
+
 export const scenes: Record<string, ComponentType<SceneProps>> = {
   title: TitleScene,
   arm: ArmScene,
+  circle: CircleScene,
+  lever: LeverScene,
+  circuit: CircuitScene,
+  battery: BatteryScene,
 };
 export const sceneNames = Object.keys(scenes);

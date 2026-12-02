@@ -8,6 +8,10 @@ import type { WidgetProps } from './TwoLinkArmWidget';
 
 export const widgets: Record<string, LazyExoticComponent<ComponentType<WidgetProps>>> = {
   'two-link-arm': lazy(() => import('./TwoLinkArmWidget')),
+  'unit-circle': lazy(() => import('./UnitCircleWidget')),
+  lever: lazy(() => import('./LeverWidget')),
+  circuit: lazy(() => import('./CircuitWidget')),
+  battery: lazy(() => import('./BatteryWidget')),
 };
 
 export const widgetNames = Object.keys(widgets);
