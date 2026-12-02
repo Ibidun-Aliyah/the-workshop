@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Problem } from '@/content/schema';
 import type { ProblemProgress } from '@/state/types';
 import { checkAnswer, displayUnit, fillTemplate, generateParams, type CheckResult } from './check';
@@ -27,7 +27,13 @@ interface Props {
  * The full solution appears only after 3 wrong attempts, or if she taps "Show me".
  */
 export function ProblemCard({ problem, index, progress, onChange, onSolved }: Props) {
-  const p = progress ?? freshProblemProgress();
+  // Pick this problem's numbers ONCE, and save them straight away, so the
+  // numbers shown are always the numbers checked (and survive a reload).
+  const [initial] = useState(freshProblemProgress);
+  const p = progress ?? initial;
+  useEffect(() => {
+    if (!progress) onChange(initial);
+  }, [progress, initial, onChange]);
   const params = generateParams(problem, p.seed);
   const [input, setInput] = useState(p.lastInput);
   const [result, setResult] = useState<CheckResult | null>(null);

@@ -10,6 +10,10 @@
  * - `useSaveStatus` drives the "Saved ✓" indicator in the top bar.
  * - If IndexedDB is unavailable (rare: some private windows), we fall back
  *   to localStorage.
+ * - Safety net: IndexedDB saves are asynchronous, so a save started as the
+ *   page closes might not finish. So on close we ALSO write the latest data
+ *   synchronously to localStorage (an "emergency copy"). On the next start the
+ *   emergency copy wins, and it is deleted once IndexedDB has caught up.
  */
 import { del, get, set } from 'idb-keyval';
 import { create } from 'zustand';
@@ -26,12 +30,15 @@ const DEBOUNCE_MS = 400;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let pending: { name: string; value: string } | null = null;
 let useLocal = false;
+const emergencyKey = (name: string) => `${name}__emergency`;
 
 async function write(name: string, value: string) {
   useSaveStatus.setState({ status: 'saving' });
   try {
     if (useLocal) localStorage.setItem(name, value);
     else await set(name, value);
+    // IndexedDB now has the newest data, so the emergency copy isn't needed.
+    if (!pending || pending.name !== name) localStorage.removeItem(emergencyKey(name));
     useSaveStatus.setState({ status: 'saved', lastSaved: Date.now(), error: undefined });
   } catch (e) {
     if (!useLocal) {
@@ -50,12 +57,19 @@ export function flushSave() {
   if (pending) {
     const p = pending;
     pending = null;
+    try {
+      localStorage.setItem(emergencyKey(p.name), p.value); // synchronous: survives an instant close
+    } catch {
+      /* storage full — the IndexedDB write below still runs */
+    }
     void write(p.name, p.value);
   }
 }
 
 export const idbStorage: StateStorage = {
   async getItem(name) {
+    const emergency = localStorage.getItem(emergencyKey(name));
+    if (emergency) return emergency;
     try {
       const v = await get<string>(name);
       if (v !== undefined) return v;
@@ -77,6 +91,7 @@ export const idbStorage: StateStorage = {
       /* ignore */
     }
     localStorage.removeItem(name);
+    localStorage.removeItem(emergencyKey(name));
   },
 };
 

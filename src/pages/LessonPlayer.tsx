@@ -4,10 +4,11 @@
  *   5 Worked example · 6 Your turn · 7 Real world · 8 Go deeper (videos) · 9 Quick check
  * Your place, your answers and your random numbers are saved as you go.
  */
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { concepts, loadExplainer, loadLesson } from '@/content';
 import type { Explainer, Lesson } from '@/content/schema';
 import { emptyLessonProgress, useLearner, useLessonProgress, useStore } from '@/state/store';
+import type { ProblemProgress } from '@/state/types';
 import { widgets } from '@/widgets/registry';
 import { ExplainerPlayer } from '@/explainers/ExplainerPlayer';
 import { RichText } from '@/lessons/Tex';
@@ -70,6 +71,18 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
     .map((id) => concepts.find((c) => c.id === id))
     .filter((c) => c?.lessonId && learner.progress.lessons[c.lessonId]?.status !== 'done');
 
+  // One stable save function per problem (so cards don't re-save on every redraw).
+  const saveProblem = useMemo(
+    () =>
+      Object.fromEntries(
+        lesson.yourTurn.map((p) => [
+          p.id,
+          (pp: ProblemProgress) => updateLesson(lesson.id, (lp) => ({ ...lp, problems: { ...lp.problems, [p.id]: pp } })),
+        ]),
+      ),
+    [lesson, updateLesson],
+  );
+
   const solved = lesson.yourTurn.filter((p) => progress.problems[p.id]?.solved).length;
   const score = quizScore(lesson.quiz, progress.quiz);
   const Widget = widgets[lesson.widget.component];
@@ -128,7 +141,7 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
                 problem={p}
                 index={i}
                 progress={progress.problems[p.id]}
-                onChange={(pp) => updateLesson(lesson.id, (lp) => ({ ...lp, problems: { ...lp.problems, [p.id]: pp } }))}
+                onChange={saveProblem[p.id]}
               />
             ))}
           </div>

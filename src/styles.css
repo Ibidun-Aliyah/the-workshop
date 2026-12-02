@@ -304,10 +304,12 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 }
 
 /* Steps with principles in brackets */
-.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; min-width: 0; }
+.steps > li { min-width: 0; }
+.play-maths, .play-widget { min-width: 0; }
 .step::marker { color: var(--text-muted); font-weight: 700; }
 .step-math { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-.step-math .tex-block { flex: 0 1 auto; max-width: 100%; }
+.step-math .tex-block { flex: 0 1 auto; max-width: 100%; min-width: 0; }
 .principle { color: var(--accent-2); font-style: italic; font-size: 0.92rem; }
 .step-note p { margin: 0 0 4px; }
 
@@ -385,7 +387,8 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 .sm-node.available rect { stroke: var(--accent); stroke-width: 2.5; }
 .sm-node.in-progress rect { stroke: var(--warning); stroke-width: 2.5; fill: var(--surface-2); }
 .sm-node.done rect { stroke: var(--success); stroke-width: 2.5; fill: var(--surface-2); }
-.sm-node.soon { opacity: 0.6; }
+.sm-node.soon rect { stroke: var(--border); }
+.sm-node.soon .sm-label span { color: var(--text-muted); font-weight: 500; }
 .sm-node.locked rect { stroke-dasharray: 4 3; }
 .sm-node:focus-visible { outline: none; }
 .sm-node:focus-visible rect, .sm-node[role='link']:hover rect { stroke: var(--focus); stroke-width: 3; }

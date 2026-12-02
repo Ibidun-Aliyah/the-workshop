@@ -44,8 +44,12 @@
    "principle": "cos(180° − a) = −cos a"
   },
   {
-   "math": "\\cos\\theta_2 = \\dfrac{r^2 - L_1^2 - L_2^2}{2L_1L_2} = \\dfrac{[[r2:5]] - [[L1^2:5]] - [[L2^2:5]]}{[[2*L1*L2:5]]} = [[c2:4]]",
+   "math": "\\cos\\theta_2 = \\dfrac{r^2 - L_1^2 - L_2^2}{2L_1L_2}",
    "principle": "rearranging the equation"
+  },
+  {
+   "math": "\\cos\\theta_2 = \\dfrac{[[r2:5]] - [[L1^2:5]] - [[L2^2:5]]}{[[2*L1*L2:5]]} = [[c2:4]]",
+   "principle": "substituting the numbers"
   },
   {
    "math": "\\theta_2 = \\pm\\cos^{-1}([[c2:4]]) = [[t2:1]]^\\circ",

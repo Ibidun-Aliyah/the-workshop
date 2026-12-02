@@ -39,6 +39,12 @@ push and publishes `main` to GitHub Pages at `/the-workshop/`.
 | `src/lib/math/` | Own numerical code (RK4). Every model gets hand-calculated tests. |
 | `src/lib/format/` | Units, SI prefixes, ₦ formatting. |
 | `src/schedule/` | Schedule-style recommender. |
+| `src/lessons/` | Answer checking (`check.ts`: params, templates, units, diagnosis), KaTeX (`Tex.tsx`), step list, problem card, quiz. Imports mathjs — only lesson pages may import it. |
+| `src/pages/LessonPlayer.tsx` | The 9-part lesson page (lazy). |
+| `src/widgets/` | Interactive widgets, registered by name in `registry.ts` (lesson JSON `widget.component`). `ArmSvg` is shared drawing. |
+| `src/explainers/` | Explainer player, scene registry (`scenes.tsx`, referenced by `visual` in JSON), TTS narration. |
+| `src/lib/kinematics/` | Two-link FK/IK. |
+| `src/skillmap/` | Skill Map layout/status (pure, tested) and SVG component. |
 | `src/ai/` | API keys (localStorage only). Tutor providers (Claude, Gemini) arrive in Phase 4. |
 | `src/components/`, `src/pages/` | UI. Hash router in `src/router.ts`. |
 
@@ -58,6 +64,15 @@ push and publishes `main` to GitHub Pages at `/the-workshop/`.
   Keep the initial download small (Phase 0: ~81 KB gzipped).
 - **Firmware sandbox (Phase 2):** run learner code in a Web Worker with a time
   limit; `delay()`/`millis()` follow simulated time.
+
+## Writing a lesson (checklist)
+
+1. Add `content/lessons/<id>.json` (shape: `Lesson` in schema.ts) and `content/explainers/<id>.json`.
+2. Set `lessonId` on its concept in `content/concepts.json`.
+3. Templates: `{param}` and `[[mathjs expression:decimals]]` (angles in degrees → use `*pi/180` inside trig).
+4. Problems: ≥3 hints (vague → specific), solution steps with principles, `tolerance` (+ `absTolerance` near zero /
+   for angles), `commonMistakes` as mathjs expressions. Pick parameter ranges where the answer is never ~0 and always valid.
+5. `npm test` — content tests run every problem for 300 random seeds.
 
 ## Content rules (pedagogy)
 
