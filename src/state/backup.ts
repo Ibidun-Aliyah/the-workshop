@@ -62,6 +62,8 @@ export function migrate(raw: Record<string, unknown>): AppData {
         lp.quiz ??= {};
       }
     }
+    // v2 → v3: narration became opt-in (the default voices sounded robotic), so switch it off.
+    if (version < 3 && l.settings) l.settings.narration = false;
     fixed[id] = {
       ...l,
       settings: { ...defaultSettings, ...(l.settings ?? {}) },

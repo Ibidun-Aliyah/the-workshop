@@ -3,6 +3,7 @@ import { ScheduleQuiz } from '@/components/ScheduleQuiz';
 import { CoursesEditor } from '@/components/CoursesEditor';
 import { BackupPanel } from '@/components/BackupPanel';
 import { AiPanel } from '@/components/AiPanel';
+import { VoicePanel } from '@/components/VoicePanel';
 import { useSettings, useStore } from '@/state/store';
 import type { QualityMode } from '@/state/types';
 
@@ -21,14 +22,11 @@ export function Settings() {
       <section className="card">
         <h2>Extras</h2>
         <FunToggles />
-        <label className="toggle">
-          <input type="checkbox" checked={s.narration} onChange={(e) => update({ narration: e.target.checked })} />
-          <span>
-            <strong>Narration</strong>
-            <br />
-            <span className="muted small">Explainers read their captions aloud with your browser's built-in voice (free, works offline).</span>
-          </span>
-        </label>
+      </section>
+
+      <section className="card stack">
+        <h2>Explainers & voice</h2>
+        <VoicePanel />
       </section>
 
       <section className="card stack">

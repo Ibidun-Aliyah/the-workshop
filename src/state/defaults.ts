@@ -9,7 +9,10 @@ export const defaultSettings: Settings = {
   sidekick: false,
   celebrations: false,
   quality: 'low', // Low is the default: it must run smoothly on a 4 GB laptop.
-  narration: true,
+  narration: false,
+  voiceName: null,
+  speechRate: 0.85,
+  autoAdvance: false,
   aiProvider: 'off',
   scheduleStyle: null,
   scheduleAnswers: {},

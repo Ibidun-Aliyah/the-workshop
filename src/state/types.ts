@@ -19,8 +19,14 @@ export interface Settings {
   sidekick: boolean;
   celebrations: boolean;
   quality: QualityMode;
-  /** Read explainer captions aloud with the browser's free text-to-speech. */
+  /** Read explainer captions aloud with the browser's free text-to-speech. Off by default. */
   narration: boolean;
+  /** Chosen browser voice (its name), or null for automatic. */
+  voiceName: string | null;
+  /** Speaking speed: 1 = normal. */
+  speechRate: number;
+  /** Explainers move to the next scene by themselves (off = wait for Next). */
+  autoAdvance: boolean;
   /** Which AI tutor to use. Keys are NOT stored here (see src/ai/keys.ts). */
   aiProvider: AiProvider;
   /** Chosen schedule style id (content/schedule/styles.json). */
@@ -79,7 +85,7 @@ export interface Learner {
 }
 
 /** Bump this when the saved shape changes, and add a step in migrate() (backup.ts). */
-export const DATA_VERSION = 2;
+export const DATA_VERSION = 3;
 
 export interface AppData {
   version: number;

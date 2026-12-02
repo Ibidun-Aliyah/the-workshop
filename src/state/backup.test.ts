@@ -30,7 +30,8 @@ describe('backup export/import', () => {
     const old = structuredClone(data) as unknown as Record<string, any>;
     delete old.learners[id].settings.narration;
     const fixed = migrate(old);
-    expect(fixed.learners[id].settings.narration).toBe(true);
+    expect(fixed.learners[id].settings.narration).toBe(false);
+    expect(fixed.learners[id].settings.speechRate).toBe(0.85);
   });
 
   it('upgrades v1 lesson progress (adds problems and quiz)', () => {
@@ -40,8 +41,17 @@ describe('backup export/import', () => {
     old.version = 1;
     old.learners[id].progress.lessons = { 'k-fk': { status: 'in-progress', section: 2, updatedAt: 'x' } };
     const fixed = migrate(old);
-    expect(fixed.version).toBe(2);
+    expect(fixed.version).toBe(3);
     expect(fixed.learners[id].progress.lessons['k-fk']).toMatchObject({ section: 2, problems: {}, quiz: {} });
+  });
+
+  it('v2 → v3 turns narration off', () => {
+    const data = makeAppData();
+    const id = data.activeLearnerId;
+    const old = structuredClone(data) as unknown as Record<string, any>;
+    old.version = 2;
+    old.learners[id].settings.narration = true;
+    expect(migrate(old).learners[id].settings.narration).toBe(false);
   });
 
   it('refuses data from a newer app version', () => {

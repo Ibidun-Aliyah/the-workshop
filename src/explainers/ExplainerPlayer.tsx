@@ -11,8 +11,11 @@ import { scenes } from './scenes';
 import { speak, speechAvailable, stopSpeaking } from './narration';
 import { RichText } from '@/lessons/Tex';
 
+/** Scenes play this much slower than their scripted length (she found 1× too fast). */
+export const PACE = 1.5;
+
 export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explainer; onFinished?: () => void }) {
-  const { narration } = useSettings();
+  const { narration, voiceName, speechRate, autoAdvance } = useSettings();
   const updateSettings = useStore((s) => s.updateSettings);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -23,7 +26,7 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
 
   const scene = explainer.scenes[index];
   const Scene = scenes[scene.visual] ?? scenes.title;
-  const duration = scene.durationSec;
+  const duration = scene.durationSec * PACE;
   const t = Math.min(1, elapsed / duration);
   const isLast = index === explainer.scenes.length - 1;
 
@@ -32,11 +35,11 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
     if (!playing) return;
     if (narration && speechAvailable()) {
       speechDone.current = false;
-      speak(scene.narration ?? scene.caption, () => (speechDone.current = true));
+      speak(scene.narration ?? scene.caption, () => (speechDone.current = true), { voiceName, rate: speechRate });
     } else speechDone.current = true;
     return () => stopSpeaking();
     // Restart narration only when the scene or play state changes.
-  }, [index, playing, narration]);
+  }, [index, playing, narration]); // voice/rate changes apply from the next scene
 
   // Animation clock: ~30 updates per second, only while playing.
   useEffect(() => {
@@ -65,11 +68,16 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
     if (isLast) {
       setPlaying(false);
       onFinished?.();
-    } else {
+    } else if (autoAdvance) {
       setIndex((i) => i + 1);
       setElapsed(0);
+    } else {
+      // Wait for her: stop at the end of the scene until she presses Next.
+      setPlaying(false);
     }
-  }, [elapsed, duration, playing, isLast, onFinished]);
+  }, [elapsed, duration, playing, isLast, onFinished, autoAdvance]);
+
+  const sceneEnded = elapsed >= duration;
 
   const go = (i: number) => {
     stopSpeaking();
@@ -84,7 +92,7 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
       setPlaying(false);
       stopSpeaking();
     } else {
-      if (isLast && elapsed >= duration) go(0);
+      if (elapsed >= duration) setElapsed(0); // replay this scene
       setAsking(false);
       setPlaying(true);
     }
@@ -111,11 +119,19 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
         <button onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous scene">
           ◀
         </button>
-        <button className="primary" onClick={togglePlay}>
-          {playing ? '❚❚ Pause' : index === 0 && elapsed === 0 ? '▶ Play' : '▶ Resume'}
+        <button className={sceneEnded && !isLast ? '' : 'primary'} onClick={togglePlay}>
+          {playing ? '❚❚ Pause' : index === 0 && elapsed === 0 ? '▶ Play' : sceneEnded ? '↺ Replay scene' : '▶ Resume'}
         </button>
-        <button onClick={() => go(index + 1)} disabled={isLast} aria-label="Next scene">
-          ▶▶
+        <button
+          onClick={() => {
+            go(index + 1);
+            if (sceneEnded) setPlaying(true);
+          }}
+          disabled={isLast}
+          aria-label="Next scene"
+          className={sceneEnded && !isLast && !playing ? 'primary' : ''}
+        >
+          {sceneEnded && !isLast && !playing ? 'Next scene ▶' : '▶▶'}
         </button>
         <span className="muted small">
           Scene {index + 1} of {explainer.scenes.length}
