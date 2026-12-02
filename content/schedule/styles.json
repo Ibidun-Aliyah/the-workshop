@@ -1,0 +1,63 @@
+{
+  "styles": [
+    {
+      "id": "steady-week",
+      "name": "Steady Week",
+      "tagline": "Same rhythm every week",
+      "description": "Each week: 3 lessons from 3 different tracks, 1 project session and 1 mixed review. You choose which days; the app keeps every track moving.",
+      "bestFor": ["predictable weeks", "longer focus sessions", "steady skill-building"]
+    },
+    {
+      "id": "tonights-plan",
+      "name": "Tonight's Plan",
+      "tagline": "Decide each time you open the app",
+      "description": "No fixed days. Each time you open the app it suggests 1–3 short blocks for right now, picked from what is due. Missed days simply roll forward, with no penalty.",
+      "bestFor": ["unpredictable weeks", "short focus bursts", "power cuts and cancelled lectures"]
+    },
+    {
+      "id": "class-first",
+      "name": "Class-First",
+      "tagline": "Your semester courses lead",
+      "description": "Lessons linked to your current courses come first, especially before class tests. The parallel tracks fill the remaining time so nothing goes stale for more than 2 weeks.",
+      "bestFor": ["frequent class tests", "GPA focus", "exam season"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "predictable",
+      "question": "How predictable is your week?",
+      "options": [
+        { "label": "Very — I know my free times", "scores": { "steady-week": 3, "tonights-plan": 0, "class-first": 1 } },
+        { "label": "Somewhat — it changes now and then", "scores": { "steady-week": 1, "tonights-plan": 2, "class-first": 1 } },
+        { "label": "Not at all — lectures move, power goes", "scores": { "steady-week": 0, "tonights-plan": 3, "class-first": 1 } }
+      ]
+    },
+    {
+      "id": "focus",
+      "question": "How long can you usually focus in one sitting?",
+      "options": [
+        { "label": "15–25 minutes", "scores": { "steady-week": 0, "tonights-plan": 3, "class-first": 1 } },
+        { "label": "45–60 minutes", "scores": { "steady-week": 2, "tonights-plan": 1, "class-first": 2 } },
+        { "label": "1.5 hours or more", "scores": { "steady-week": 3, "tonights-plan": 0, "class-first": 1 } }
+      ]
+    },
+    {
+      "id": "goal",
+      "question": "What matters most right now?",
+      "options": [
+        { "label": "Building engineering skills steadily", "scores": { "steady-week": 3, "tonights-plan": 1, "class-first": 0 } },
+        { "label": "Doing well in upcoming class tests", "scores": { "steady-week": 0, "tonights-plan": 1, "class-first": 3 } },
+        { "label": "Keeping going without pressure", "scores": { "steady-week": 0, "tonights-plan": 3, "class-first": 0 } }
+      ]
+    },
+    {
+      "id": "tests",
+      "question": "How often do you have class tests?",
+      "options": [
+        { "label": "Almost every class", "scores": { "steady-week": 0, "tonights-plan": 1, "class-first": 3 } },
+        { "label": "Sometimes", "scores": { "steady-week": 1, "tonights-plan": 1, "class-first": 1 } },
+        { "label": "Rarely", "scores": { "steady-week": 2, "tonights-plan": 1, "class-first": 0 } }
+      ]
+    }
+  ]
+}

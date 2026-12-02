@@ -1,0 +1,68 @@
+/**
+ * The shape of everything the app saves.
+ *
+ * Designed for several learners from day one (community mode later): all
+ * progress and settings hang off a learner, and `activeLearnerId` says whose
+ * turn it is. For now there is one learner.
+ */
+import type { Course } from '@/content/schema';
+
+export type ThemeId = 'professional' | 'whimsy' | 'blueprint' | 'pitwall' | 'afrofuturist';
+export type QualityMode = 'low' | 'medium' | 'high';
+export type AiProvider = 'off' | 'claude' | 'gemini';
+
+export interface Settings {
+  theme: ThemeId;
+  /** Light or dark. 'system' follows Windows' setting. */
+  colorMode: 'light' | 'dark' | 'system';
+  gamification: boolean;
+  sidekick: boolean;
+  celebrations: boolean;
+  quality: QualityMode;
+  /** Read explainer captions aloud with the browser's free text-to-speech. */
+  narration: boolean;
+  /** Which AI tutor to use. Keys are NOT stored here (see src/ai/keys.ts). */
+  aiProvider: AiProvider;
+  /** Chosen schedule style id (content/schedule/styles.json). */
+  scheduleStyle: string | null;
+  /** Answers to the schedule quick questions (question id → option index). */
+  scheduleAnswers: Record<string, number>;
+  /** When she last exported a backup file (ISO time), for the weekly reminder. */
+  lastBackupAt: string | null;
+}
+
+/** Per-lesson progress. Filled in from Phase 1. */
+export interface LessonProgress {
+  status: 'not-started' | 'in-progress' | 'done';
+  /** Which section of the lesson she was on, so she can resume after a power cut. */
+  section: number;
+  updatedAt: string;
+}
+
+export interface Progress {
+  lessons: Record<string, LessonProgress>;
+  xp: number;
+  badges: string[];
+  /** ISO dates (yyyy-mm-dd) she studied on — for gentle streaks. */
+  studyDays: string[];
+}
+
+export interface Learner {
+  id: string;
+  displayName: string;
+  createdAt: string;
+  onboarded: boolean;
+  settings: Settings;
+  /** Her own editable copy of the current-semester courses. */
+  courses: Course[];
+  progress: Progress;
+}
+
+/** Bump this when the saved shape changes, and add a step in migrate() (backup.ts). */
+export const DATA_VERSION = 1;
+
+export interface AppData {
+  version: number;
+  activeLearnerId: string;
+  learners: Record<string, Learner>;
+}

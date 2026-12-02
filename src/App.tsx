@@ -1,0 +1,75 @@
+import { useRoute } from './router';
+import { useLearner, useSettings, useStore } from './state/store';
+import { useApplyTheme } from './themes/themes';
+import { SaveIndicator } from './components/SaveIndicator';
+import { UpdatePrompt } from './components/UpdatePrompt';
+import { Volta } from './components/Volta';
+import { Home } from './pages/Home';
+import { Onboarding } from './pages/Onboarding';
+import { Settings } from './pages/Settings';
+import { WorkshopPreview } from './pages/WorkshopPreview';
+
+const NAV = [
+  { path: '/', label: 'Home' },
+  { path: '/workshop', label: 'Workshop' },
+  { path: '/settings', label: 'Settings' },
+];
+
+export function App() {
+  const hydrated = useStore((s) => s.hydrated);
+  const settings = useSettings();
+  const learner = useLearner();
+  const route = useRoute();
+  useApplyTheme(settings.theme, settings.colorMode);
+
+  // Wait until saved data has loaded, so we never show (or save over) a blank state.
+  if (!hydrated) return <main className="muted">Loading your workshop…</main>;
+
+  const page = !learner.onboarded ? (
+    <Onboarding />
+  ) : route === '/settings' ? (
+    <Settings />
+  ) : route === '/workshop' ? (
+    <WorkshopPreview />
+  ) : (
+    <Home />
+  );
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="topbar">
+        <a className="brand" href="#/">
+          {settings.sidekick ? <Volta size={30} /> : <Logo />}
+          The Workshop
+        </a>
+        {learner.onboarded && (
+          <nav className="nav" aria-label="Main">
+            {NAV.map((n) => (
+              <a key={n.path} href={`#${n.path}`} aria-current={route === n.path ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))}
+          </nav>
+        )}
+        {!learner.onboarded && <span className="spacer" />}
+        <SaveIndicator />
+      </header>
+      <UpdatePrompt />
+      <main id="main">{page}</main>
+    </>
+  );
+}
+
+function Logo() {
+  // A simple gear-and-bolt mark in the theme's accent colour.
+  return (
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
+      <circle cx="16" cy="16" r="11" fill="none" stroke="var(--accent)" strokeWidth="4" strokeDasharray="5 3.6" />
+      <circle cx="16" cy="16" r="7" fill="var(--accent)" />
+      <path d="M17 10 L13 17 H16 L15 22 L19 15 H16 Z" fill="var(--accent-text)" />
+    </svg>
+  );
+}

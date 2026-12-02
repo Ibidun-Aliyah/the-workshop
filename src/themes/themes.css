@@ -1,0 +1,240 @@
+/*
+ * THEMES
+ * ------
+ * Each theme is a set of CSS variables ("design tokens"). Components only use
+ * the variables, never raw colours, so switching theme is just changing the
+ * data-theme / data-mode attributes on <html>.
+ *
+ * Fonts: we use fonts already on Windows 11 (Segoe UI, Bahnschrift, Consolas)
+ * plus safe fallbacks, so nothing needs downloading and everything works offline.
+ */
+
+:root {
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-head: var(--font-body);
+  --font-mono: Consolas, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
+  --bg-pattern: none;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.06);
+  --head-weight: 650;
+  --head-transform: none;
+  --head-spacing: normal;
+}
+
+/* ---------- Professional (default): calm engineering tool ---------- */
+[data-theme='professional'][data-mode='light'] {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f5;
+  --text: #17212b;
+  --text-muted: #5a6875;
+  --border: #d5dde4;
+  --accent: #1f6f78;
+  --accent-2: #3d5a80;
+  --accent-text: #ffffff;
+  --success: #2e7d4f;
+  --warning: #a76a00;
+  --danger: #b3261e;
+  --focus: #1f6f78;
+}
+[data-theme='professional'][data-mode='dark'] {
+  --bg: #12171c;
+  --surface: #1a2128;
+  --surface-2: #222b33;
+  --text: #e6edf2;
+  --text-muted: #9aa8b4;
+  --border: #2f3a44;
+  --accent: #4fb3bf;
+  --accent-2: #8aa9d6;
+  --accent-text: #0b1418;
+  --success: #5cc48a;
+  --warning: #e0a63a;
+  --danger: #ff7a70;
+  --focus: #4fb3bf;
+}
+
+/* ---------- Whimsy — Women in STEM: purple, playful ---------- */
+[data-theme='whimsy'] {
+  --radius: 14px;
+  --radius-lg: 22px;
+  --font-body: 'Segoe UI', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-head: 'Segoe UI Black', 'Segoe UI', ui-rounded, system-ui, sans-serif;
+  --head-weight: 800;
+}
+[data-theme='whimsy'][data-mode='light'] {
+  --bg: #faf5ff;
+  --bg-pattern: radial-gradient(circle at 1px 1px, rgb(155 93 229 / 0.12) 1.5px, transparent 0) 0 0 / 22px 22px;
+  --surface: #ffffff;
+  --surface-2: #f3e8ff;
+  --text: #2d1b4e;
+  --text-muted: #6b5a86;
+  --border: #e3d0fa;
+  --accent: #7c3aed;
+  --accent-2: #db2777;
+  --accent-text: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #be123c;
+  --focus: #db2777;
+  --shadow: 0 2px 0 #e3d0fa, 0 6px 18px rgb(124 58 237 / 0.12);
+}
+[data-theme='whimsy'][data-mode='dark'] {
+  --bg: #1a1026;
+  --bg-pattern: radial-gradient(circle at 1px 1px, rgb(216 180 254 / 0.08) 1.5px, transparent 0) 0 0 / 22px 22px;
+  --surface: #251836;
+  --surface-2: #2f2045;
+  --text: #f5ecff;
+  --text-muted: #c4b0e0;
+  --border: #44305f;
+  --accent: #c084fc;
+  --accent-2: #f472b6;
+  --accent-text: #1a1026;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --focus: #f472b6;
+  --shadow: 0 2px 0 #44305f, 0 6px 18px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Blueprint: grid paper, line work, technical lettering ---------- */
+[data-theme='blueprint'] {
+  --radius: 2px;
+  --radius-lg: 3px;
+  --font-head: Bahnschrift, 'DIN Alternate', 'Arial Narrow', var(--font-body);
+  --font-body: Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+  --head-weight: 600;
+  --head-transform: uppercase;
+  --head-spacing: 0.06em;
+  --shadow: none;
+}
+[data-theme='blueprint'][data-mode='dark'] {
+  --bg: #0d3366;
+  --bg-pattern:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.12) 1px, transparent 1px) 0 0 / 100px 100px;
+  --surface: rgb(10 42 87 / 0.92);
+  --surface-2: #123d78;
+  --text: #f2f8ff;
+  --text-muted: #a9c8ee;
+  --border: #7fc8ff;
+  --accent: #6fe3ff;
+  --accent-2: #ffffff;
+  --accent-text: #0d3366;
+  --success: #8ef0b0;
+  --warning: #ffd479;
+  --danger: #ff9b9b;
+  --focus: #ffffff;
+}
+[data-theme='blueprint'][data-mode='light'] {
+  /* "Whiteprint": white paper, blue ink */
+  --bg: #f4f8ff;
+  --bg-pattern:
+    linear-gradient(rgb(13 51 102 / 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgb(13 51 102 / 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(rgb(13 51 102 / 0.13) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(90deg, rgb(13 51 102 / 0.13) 1px, transparent 1px) 0 0 / 100px 100px;
+  --surface: rgb(255 255 255 / 0.94);
+  --surface-2: #e3edfb;
+  --text: #0d2a55;
+  --text-muted: #4a6390;
+  --border: #2b5fa8;
+  --accent: #0d47a1;
+  --accent-2: #0b7fa6;
+  --accent-text: #ffffff;
+  --success: #1b6e3c;
+  --warning: #8a5a00;
+  --danger: #a3261e;
+  --focus: #0d47a1;
+}
+
+/* ---------- Pit Wall: dense telemetry panels ---------- */
+[data-theme='pitwall'] {
+  --radius: 4px;
+  --radius-lg: 6px;
+  --font-head: Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+  --head-weight: 700;
+  --head-transform: uppercase;
+  --head-spacing: 0.04em;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
+  --shadow: none;
+}
+[data-theme='pitwall'][data-mode='dark'] {
+  --bg: #0a0c0f;
+  --surface: #12161b;
+  --surface-2: #1a2027;
+  --text: #e8edf2;
+  --text-muted: #8b97a3;
+  --border: #262e37;
+  --accent: #00e08a;
+  --accent-2: #ffb020;
+  --accent-text: #04140d;
+  --success: #00e08a;
+  --warning: #ffb020;
+  --danger: #ff4d4f;
+  --focus: #ffb020;
+}
+[data-theme='pitwall'][data-mode='light'] {
+  --bg: #e9ecef;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --text: #0f1419;
+  --text-muted: #56606b;
+  --border: #c9d0d6;
+  --accent: #007a4d;
+  --accent-2: #b36b00;
+  --accent-text: #ffffff;
+  --success: #007a4d;
+  --warning: #b36b00;
+  --danger: #c62828;
+  --focus: #b36b00;
+}
+
+/* ---------- Afrofuturist: bold geometry, gold / terracotta / teal ---------- */
+[data-theme='afrofuturist'] {
+  --radius: 6px;
+  --radius-lg: 10px;
+  --font-head: Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+  --head-weight: 800;
+  --head-spacing: 0.02em;
+}
+[data-theme='afrofuturist'][data-mode='dark'] {
+  --bg: #17110d;
+  --bg-pattern:
+    repeating-linear-gradient(45deg, rgb(212 160 23 / 0.05) 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(-45deg, rgb(18 128 122 / 0.05) 0 12px, transparent 12px 24px);
+  --surface: #221913;
+  --surface-2: #2e221a;
+  --text: #fbf1e1;
+  --text-muted: #d2bb9c;
+  --border: #5a4130;
+  --accent: #e3b23c;
+  --accent-2: #2bb3a8;
+  --accent-text: #1a120c;
+  --success: #6fd3a0;
+  --warning: #f0a35e;
+  --danger: #ff7d6b;
+  --focus: #2bb3a8;
+  --shadow: 0 0 0 1px #5a4130, 4px 4px 0 rgb(198 93 59 / 0.5);
+}
+[data-theme='afrofuturist'][data-mode='light'] {
+  --bg: #fbf3e4;
+  --bg-pattern:
+    repeating-linear-gradient(45deg, rgb(198 93 59 / 0.06) 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(-45deg, rgb(18 128 122 / 0.06) 0 12px, transparent 12px 24px);
+  --surface: #fffaf1;
+  --surface-2: #f5e6cc;
+  --text: #2a1a10;
+  --text-muted: #6e5240;
+  --border: #d9b98f;
+  --accent: #b3471f;
+  --accent-2: #0f6f69;
+  --accent-text: #ffffff;
+  --success: #1d6b45;
+  --warning: #8f5a00;
+  --danger: #a3261e;
+  --focus: #0f6f69;
+  --shadow: 0 0 0 1px #d9b98f, 4px 4px 0 rgb(15 111 105 / 0.35);
+}

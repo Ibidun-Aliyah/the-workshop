@@ -1,0 +1,9 @@
+[
+  { "id": "M", "name": "Math foundations", "short": "Math", "startsTerm": 1, "color": "#6c5ce7" },
+  { "id": "K", "name": "Mechanics, kinematics & materials", "short": "Mechanics", "startsTerm": 1, "color": "#0984e3" },
+  { "id": "E", "name": "Electrical, motors & power/energy", "short": "Electrical", "startsTerm": 1, "color": "#e17055" },
+  { "id": "C", "name": "Control systems", "short": "Control", "startsTerm": 3, "color": "#00b894" },
+  { "id": "S", "name": "Sensors & signals", "short": "Sensors", "startsTerm": 2, "color": "#fdcb6e" },
+  { "id": "F", "name": "Fabrication & electronics practice", "short": "Fabrication", "startsTerm": 1, "color": "#e84393" },
+  { "id": "T", "name": "Thermal & fluids", "short": "Thermal", "startsTerm": 4, "color": "#d63031" }
+]

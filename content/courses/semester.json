@@ -1,0 +1,11 @@
+{
+  "note": "Default list of the current semester's courses. The learner can rename, add or remove courses in Settings; those edits are saved in her progress, not here.",
+  "courses": [
+    { "id": "control-eng", "title": "Control Engineering", "tracks": ["C", "M"], "concepts": ["m-derivatives", "m-integrals"] },
+    { "id": "industrial-automation", "title": "Industrial Automation (CNC G/M-codes)", "tracks": ["K", "F"], "concepts": ["m-vectors", "k-dof", "f-cad-basics"] },
+    { "id": "computer-vision", "title": "Computer Vision", "tracks": ["M", "S"], "concepts": ["m-matrices", "m-trig-rotation"] },
+    { "id": "machine-power-drives", "title": "Machine Power & Drives", "tracks": ["E", "K"], "concepts": ["e-ohm-power", "k-torque"] },
+    { "id": "sensors-actuators", "title": "Sensors & Actuators", "tracks": ["S", "E"], "concepts": ["e-voltage-divider", "e-multimeter"] },
+    { "id": "eng-valuation-costing", "title": "Engineering Valuation & Costing", "tracks": [], "concepts": [] }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "magic-smoke-survivor", "name": "Magic Smoke Survivor", "description": "Found out why a component burned, and fixed the circuit so it won't happen again.", "rule": "fault-fixed:overcurrent" },
+  { "id": "cold-joint-no-more", "name": "Cold Joint No More", "description": "Made 10 good solder joints in a row.", "rule": "solder-streak:10" },
+  { "id": "zero-overshoot-club", "name": "Zero Overshoot Club", "description": "Tuned a controller to settle with less than 2% overshoot.", "rule": "tuning:overshoot<0.02" },
+  { "id": "noise-whisperer", "name": "Noise Whisperer", "description": "Filtered a noisy sensor until the signal was clean.", "rule": "filter:snr-improved" },
+  { "id": "kirchhoff-would-be-proud", "name": "Kirchhoff Would Be Proud", "description": "Solved 10 circuit problems using Kirchhoff's laws.", "rule": "problems-solved:e-kirchhoff:10" },
+  { "id": "fault-finder", "name": "Fault Finder", "description": "Diagnosed 5 injected faults with the meters.", "rule": "faults-fixed:5" },
+  { "id": "arm-architect", "name": "Arm Architect", "description": "Completed the two-link robot arm project.", "rule": "project-complete:p1" }
+]

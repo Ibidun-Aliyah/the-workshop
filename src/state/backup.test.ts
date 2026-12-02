@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import { BackupError, makeBackup, migrate, parseBackup } from './backup';
+import { makeAppData } from './defaults';
+
+describe('backup export/import', () => {
+  it('round-trips data exactly', () => {
+    const data = makeAppData();
+    const learner = data.learners[data.activeLearnerId];
+    learner.progress.xp = 120;
+    learner.settings.theme = 'blueprint';
+    const restored = parseBackup(makeBackup(data));
+    expect(restored).toEqual(data);
+  });
+
+  it('never contains anything that looks like an API key field', () => {
+    const text = makeBackup(makeAppData());
+    expect(text.toLowerCase()).not.toContain('apikey');
+    expect(text.toLowerCase()).not.toContain('api_key');
+  });
+
+  it('rejects files that are not backups, with a friendly message', () => {
+    expect(() => parseBackup('hello')).toThrow(BackupError);
+    expect(() => parseBackup('{"app":"something-else","data":{}}')).toThrow(/not a Workshop backup/);
+  });
+
+  it('fills in settings added after the backup was made', () => {
+    const data = makeAppData();
+    const id = data.activeLearnerId;
+    // Pretend an old backup had no "narration" setting.
+    const old = structuredClone(data) as unknown as Record<string, any>;
+    delete old.learners[id].settings.narration;
+    const fixed = migrate(old);
+    expect(fixed.learners[id].settings.narration).toBe(true);
+  });
+
+  it('refuses data from a newer app version', () => {
+    const data = { ...makeAppData(), version: 999 };
+    expect(() => migrate(data as unknown as Record<string, unknown>)).toThrow(/newer version/);
+  });
+});
