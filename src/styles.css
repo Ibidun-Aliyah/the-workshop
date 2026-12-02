@@ -418,3 +418,7 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 .circuit .charge { fill: var(--warning); }
 .arm-svg .batt-case { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
 .arm-svg .load { fill: var(--warning); stroke: var(--text); stroke-width: 1; }
+.plan-blocks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plan-blocks li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+.plan-blocks li.done { opacity: 0.65; }
+.plan-icon { font-size: 1.3rem; }

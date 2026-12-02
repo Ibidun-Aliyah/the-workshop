@@ -31,6 +31,15 @@ export const badges = badgesJson as Badge[];
 const lessonFiles = import.meta.glob<Lesson>('/content/lessons/*.json', { import: 'default' });
 const explainerFiles = import.meta.glob<Explainer>('/content/explainers/*.json', { import: 'default' });
 
+// Small per-lesson facts needed on Home without loading whole lessons
+// (Vite pulls just these fields out of each JSON file).
+const metaCourses = import.meta.glob<string[] | undefined>('/content/lessons/*.json', { import: 'courses', eager: true });
+const metaMinutes = import.meta.glob<number>('/content/lessons/*.json', { import: 'estimatedMinutes', eager: true });
+const idOf = (path: string) => path.split('/').pop()!.replace('.json', '');
+export const lessonMeta: Record<string, { courses: string[]; minutes: number }> = Object.fromEntries(
+  Object.keys(metaMinutes).map((p) => [idOf(p), { courses: metaCourses[p] ?? [], minutes: metaMinutes[p] }]),
+);
+
 export const lessonIds = Object.keys(lessonFiles).map((p) => p.split('/').pop()!.replace('.json', ''));
 
 export async function loadLesson(id: string): Promise<Lesson | undefined> {

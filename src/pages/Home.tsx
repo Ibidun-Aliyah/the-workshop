@@ -3,6 +3,10 @@ import { SidekickSays } from '@/components/Volta';
 import { useLearner } from '@/state/store';
 import { SkillMap } from '@/skillmap/SkillMap';
 import { layoutSkillMap, nextLesson } from '@/skillmap/layout';
+import { usePlan } from '@/schedule/usePlan';
+import type { Block } from '@/schedule/plan';
+
+const BLOCK_ICON: Record<Block['kind'], string> = { review: '🔁', lesson: '📘', project: '🛠️', 'mixed-review': '🔀', rest: '🌙' };
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -15,6 +19,10 @@ export function Home() {
   const ageDays = (Date.now() - new Date(learner.createdAt).getTime()) / DAY;
   const needsBackup = ageDays > 3 && (!lastBackup || Date.now() - lastBackup > 7 * DAY);
   const next = nextLesson(layoutSkillMap(concepts, learner.progress.lessons).nodes);
+  const { plan, reviewDue } = usePlan();
+  const placementLeft = tracks.filter(
+    (t) => concepts.some((c) => c.track === t.id && c.lessonId) && !learner.progress.placementDone.includes(t.id),
+  );
 
   return (
     <div className="stack">
@@ -28,19 +36,61 @@ export function Home() {
           </a>
         </div>
       )}
-      {next && (
-        <section className="card row">
-          <div style={{ flex: 1 }}>
+      {plan ? (
+        <section className="card stack plan">
+          <div>
+            <h2 style={{ margin: 0 }}>{plan.title}</h2>
             <p className="muted small" style={{ margin: 0 }}>
-              {next.status === 'in-progress' ? 'Pick up where you left off' : 'Up next'}
+              {plan.subtitle} <a href="#/settings">Change style</a>
             </p>
-            <h2 style={{ margin: 0 }}>{next.concept.title}</h2>
           </div>
-          <a className="btn primary-link" href={`#/lesson/${next.concept.lessonId}`}>
-            {next.status === 'in-progress' ? 'Continue →' : 'Start →'}
-          </a>
+          <ol className="plan-blocks">
+            {plan.blocks.map((b, i) => (
+              <li key={i} className={b.done ? 'done' : ''}>
+                <span className="plan-icon" aria-hidden>
+                  {b.done ? '✅' : BLOCK_ICON[b.kind]}
+                </span>
+                <div style={{ flex: 1 }}>
+                  <strong>{b.title}</strong> {b.minutes > 0 && <span className="muted small">· ~{b.minutes} min</span>}
+                  <br />
+                  <span className="muted small">{b.reason}</span>
+                </div>
+                {b.href && !b.done && (
+                  <a className="btn primary-link" href={b.href}>
+                    Go →
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
         </section>
+      ) : (
+        next && (
+          <section className="card row">
+            <div style={{ flex: 1 }}>
+              <p className="muted small" style={{ margin: 0 }}>
+                {next.status === 'in-progress' ? 'Pick up where you left off' : 'Up next'}
+              </p>
+              <h2 style={{ margin: 0 }}>{next.concept.title}</h2>
+            </div>
+            <a className="btn primary-link" href={`#/lesson/${next.concept.lessonId}`}>
+              {next.status === 'in-progress' ? 'Continue →' : 'Start →'}
+            </a>
+          </section>
+        )
       )}
+      <div className="row">
+        {reviewDue > 0 && (
+          <a className="btn" href="#/review">
+            🔁 {reviewDue} review card{reviewDue === 1 ? '' : 's'} due
+          </a>
+        )}
+        {placementLeft.length > 0 && (
+          <a className="btn" href="#/placement">
+            ⏩ Already know some of this? Take the placement check
+          </a>
+        )}
+      </div>
       {settings.sidekick && (
         <SidekickSays>
           {next ? `I'd start with "${next.concept.title}". Tap it on the map or the button above!` : 'You finished every lesson so far! More are on the way.'}
@@ -57,7 +107,7 @@ export function Home() {
 
       <div className="grid">
         <section className="card">
-          <h2>Your schedule</h2>
+          <h2>Your schedule style</h2>
           {style ? (
             <>
               <p>
@@ -105,11 +155,8 @@ export function Home() {
       </div>
 
       <section className="card">
-        <h2>Coming next (Phase 1b)</h2>
-        <p className="muted">
-          4 more Term-1 lessons · placement check · spaced review · your schedule plan for tonight/this week · Math Studio · XP, badges
-          and the Hall of Engineers.
-        </p>
+        <h2>Coming next (Phase 2)</h2>
+        <p className="muted">The 3D Workshop and your first full build: Project 1, the two-link robot arm that draws a square.</p>
       </section>
     </div>
   );
