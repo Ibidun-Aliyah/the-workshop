@@ -99,11 +99,11 @@
    ],
    "solution": [
     {
-     "math": "Q = {mAh}\\ \\text{mAh} = [[mAh/1000:2]]\\ \\text{Ah}",
+     "math": "Q = [[mAh]]\\ \\text{mAh} = [[mAh/1000:2]]\\ \\text{Ah}",
      "principle": "unit conversion: ÷ 1000"
     },
     {
-     "math": "E = VQ = {V} \\times [[mAh/1000:2]] = [[mAh/1000*V:2]]\\ \\text{Wh}",
+     "math": "E = VQ = [[V]] \\times [[mAh/1000:2]] = [[mAh/1000*V:2]]\\ \\text{Wh}",
      "principle": "energy = voltage × charge"
     }
    ],
@@ -153,15 +153,15 @@
    ],
    "solution": [
     {
-     "math": "E = VQ = {V} \\times {Ah} = [[V*Ah]]\\ \\text{Wh}",
+     "math": "E = VQ = [[V]] \\times [[Ah]] = [[V*Ah]]\\ \\text{Wh}",
      "principle": "energy = voltage × charge"
     },
     {
-     "math": "E_{usable} = [[V*Ah]] \\times {dod} \\times 0.85 = [[V*Ah*dod*0.85:1]]\\ \\text{Wh}",
+     "math": "E_{usable} = [[V*Ah]] \\times [[dod]] \\times 0.85 = [[V*Ah*dod*0.85:1]]\\ \\text{Wh}",
      "principle": "depth of discharge and efficiency"
     },
     {
-     "math": "t = \\dfrac{[[V*Ah*dod*0.85:1]]}{{P}} = [[V*Ah*dod*0.85/P:2]]\\ \\text{h}",
+     "math": "t = \\dfrac{[[V*Ah*dod*0.85:1]]}{[[P]]} = [[V*Ah*dod*0.85/P:2]]\\ \\text{h}",
      "principle": "time = energy ÷ power"
     }
    ],
@@ -207,7 +207,7 @@
    ],
    "solution": [
     {
-     "math": "\\text{C-rate} = \\dfrac{I}{Q} = \\dfrac{{I}}{{Ah}} = [[I/Ah:3]]",
+     "math": "\\text{C-rate} = \\dfrac{I}{Q} = \\dfrac{[[I]]}{[[Ah]]} = [[I/Ah:3]]",
      "principle": "definition of C-rate"
     },
     {

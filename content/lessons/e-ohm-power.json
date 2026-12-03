@@ -84,7 +84,7 @@
    ],
    "solution": [
     {
-     "math": "I = \\dfrac{V}{R} = \\dfrac{{V}}{{R}} = [[V/R:4]]\\ \\text{A} = [[1000*V/R:1]]\\ \\text{mA}",
+     "math": "I = \\dfrac{V}[[R]] = \\dfrac{[[V]]}{[[R]]} = [[V/R:4]]\\ \\text{A} = [[1000*V/R:1]]\\ \\text{mA}",
      "principle": "Ohm's law"
     }
    ],
@@ -126,7 +126,7 @@
    ],
    "solution": [
     {
-     "math": "P = VI = {V} \\times {I} = [[V*I:2]]\\ \\text{W}",
+     "math": "P = VI = [[V]] \\times [[I]] = [[V*I:2]]\\ \\text{W}",
      "principle": "power = voltage × current"
     }
    ],
@@ -164,7 +164,7 @@
    ],
    "solution": [
     {
-     "math": "P = I^2 R = {I}^2 \\times {R} = [[I^2:0]] \\times {R} = [[I^2*R:2]]\\ \\text{W}",
+     "math": "P = I^2 R = [[I]]^2 \\times [[R]] = [[I^2:0]] \\times [[R]] = [[I^2*R:2]]\\ \\text{W}",
      "principle": "P = I²R"
     }
    ],

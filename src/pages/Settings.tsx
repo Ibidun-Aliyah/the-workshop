@@ -11,26 +11,29 @@ export function Settings() {
   const s = useSettings();
   const update = useStore((st) => st.updateSettings);
   return (
-    <div className="stack">
-      <h1>Settings</h1>
+    <div>
+      <header className="page-head">
+        <h1>Settings</h1>
+        <p className="lede">Everything is saved on this laptop as you change it.</p>
+      </header>
 
-      <section className="card stack">
-        <h2>Look</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>Look</h2></div>
         <ThemePicker />
       </section>
 
-      <section className="card">
-        <h2>Extras</h2>
+      <section className="section">
+        <div className="section-head"><h2>Extras</h2></div>
         <FunToggles />
       </section>
 
-      <section className="card stack">
-        <h2>Explainers & voice</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>Explainers & voice</h2></div>
         <VoicePanel />
       </section>
 
-      <section className="card stack">
-        <h2>3D quality</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>3D quality</h2></div>
         <div className="segmented" role="group" aria-label="3D quality">
           {(['low', 'medium', 'high'] as QualityMode[]).map((q) => (
             <button key={q} aria-pressed={s.quality === q} onClick={() => update({ quality: q })}>
@@ -44,23 +47,23 @@ export function Settings() {
         </p>
       </section>
 
-      <section className="card stack">
-        <h2>Schedule style</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>Schedule style</h2></div>
         <ScheduleQuiz />
       </section>
 
-      <section className="card stack">
-        <h2>This semester's courses</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>This semester's courses</h2></div>
         <CoursesEditor />
       </section>
 
-      <section className="card stack">
-        <h2>AI tutor (optional)</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>AI tutor (optional)</h2></div>
         <AiPanel />
       </section>
 
-      <section className="card stack">
-        <h2>Backup & reset</h2>
+      <section className="section stack">
+        <div className="section-head"><h2>Backup & reset</h2></div>
         <BackupPanel />
       </section>
     </div>

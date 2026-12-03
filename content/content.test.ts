@@ -136,4 +136,14 @@ describe('content', () => {
       }
     }
   });
+
+  it('equations never use {param} placeholders (inside maths, use [[param]] so KaTeX braces stay safe)', () => {
+    for (const f of jsonFiles('lessons')) {
+      const lesson = f.data as Lesson;
+      for (const p of lesson.yourTurn as Problem[])
+        for (const st of p.solution)
+          for (const name of Object.keys(p.params))
+            expect(st.math, `${f.name} ${p.id}`).not.toMatch(new RegExp(`(?<![\\\\A-Za-z_^])\\{${name}\\}`));
+    }
+  });
 });

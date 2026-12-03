@@ -98,11 +98,11 @@
    ],
    "solution": [
     {
-     "math": "F_\\perp = F\\sin\\varphi = {F}\\sin{phi}^\\circ = [[F*sin(phi*pi/180):3]]\\ \\text{N}",
+     "math": "F_\\perp = F\\sin\\varphi = [[F]]\\sin{phi}^\\circ = [[F*sin(phi*pi/180):3]]\\ \\text{N}",
      "principle": "resolving the force"
     },
     {
-     "math": "\\tau = r F_\\perp = {r} \\times [[F*sin(phi*pi/180):3]] = [[r*F*sin(phi*pi/180):3]]\\ \\text{N·m}",
+     "math": "\\tau = r F_\\perp = [[r]] \\times [[F*sin(phi*pi/180):3]] = [[r*F*sin(phi*pi/180):3]]\\ \\text{N·m}",
      "principle": "torque = perpendicular force × distance"
     }
    ],
@@ -148,11 +148,11 @@
    ],
    "solution": [
     {
-     "math": "F = mg = {m} \\times 9.81 = [[m*9.81:4]]\\ \\text{N}",
+     "math": "F = mg = [[m]] \\times 9.81 = [[m*9.81:4]]\\ \\text{N}",
      "principle": "weight = mass × gravity"
     },
     {
-     "math": "\\tau = F d = [[m*9.81:4]] \\times {d} = [[m*9.81*d:4]]\\ \\text{N·m}",
+     "math": "\\tau = F d = [[m*9.81:4]] \\times [[d]] = [[m*9.81*d:4]]\\ \\text{N·m}",
      "principle": "torque; level arm means φ = 90°"
     }
    ],
@@ -194,11 +194,11 @@
    ],
    "solution": [
     {
-     "math": "\\tau = r F \\Rightarrow F = \\dfrac{\\tau}{r}",
+     "math": "\\tau = r F \\Rightarrow F = \\dfrac{\\tau}[[r]]",
      "principle": "rearranging the torque equation"
     },
     {
-     "math": "F = \\dfrac{{tau}}{{r}} = [[tau/r:3]]\\ \\text{N}",
+     "math": "F = \\dfrac{[[tau]]}{[[r]]} = [[tau/r:3]]\\ \\text{N}",
      "principle": "substituting the numbers"
     }
    ],

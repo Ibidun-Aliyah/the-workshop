@@ -5,6 +5,7 @@
  * (pre-written offline answers now; the AI tutor joins in Phase 4).
  */
 import { useEffect, useRef, useState } from 'react';
+import { MessageCircleQuestion, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import type { Explainer } from '@/content/schema';
 import { useSettings, useStore } from '@/state/store';
 import { scenes } from './scenes';
@@ -117,10 +118,22 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
 
       <div className="row">
         <button onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous scene">
-          ◀
+          <SkipBack className="icon" aria-hidden />
         </button>
         <button className={sceneEnded && !isLast ? '' : 'primary'} onClick={togglePlay}>
-          {playing ? '❚❚ Pause' : index === 0 && elapsed === 0 ? '▶ Play' : sceneEnded ? '↺ Replay scene' : '▶ Resume'}
+          {playing ? (
+            <>
+              <Pause className="icon" aria-hidden /> Pause
+            </>
+          ) : sceneEnded ? (
+            <>
+              <RotateCcw className="icon" aria-hidden /> Replay scene
+            </>
+          ) : (
+            <>
+              <Play className="icon" aria-hidden /> {index === 0 && elapsed === 0 ? 'Play' : 'Resume'}
+            </>
+          )}
         </button>
         <button
           onClick={() => {
@@ -131,7 +144,8 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
           aria-label="Next scene"
           className={sceneEnded && !isLast && !playing ? 'primary' : ''}
         >
-          {sceneEnded && !isLast && !playing ? 'Next scene ▶' : '▶▶'}
+          {sceneEnded && !isLast && !playing ? 'Next scene' : null}
+          <SkipForward className="icon" aria-hidden />
         </button>
         <span className="muted small">
           Scene {index + 1} of {explainer.scenes.length}
@@ -139,7 +153,8 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
         <span className="spacer" />
         {speechAvailable() && (
           <button onClick={() => updateSettings({ narration: !narration })} aria-pressed={narration} title="Narration">
-            {narration ? '🔊 Voice on' : '🔇 Voice off'}
+            {narration ? <Volume2 className="icon" aria-hidden /> : <VolumeX className="icon" aria-hidden />}
+            {narration ? 'Voice on' : 'Voice off'}
           </button>
         )}
         <button
@@ -150,7 +165,7 @@ export function ExplainerPlayer({ explainer, onFinished }: { explainer: Explaine
           }}
           aria-expanded={asking}
         >
-          💬 Ask about this
+          <MessageCircleQuestion className="icon" aria-hidden /> Ask about this
         </button>
       </div>
 

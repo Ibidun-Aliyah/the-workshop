@@ -119,15 +119,15 @@
    ],
    "solution": [
     {
-     "math": "x_e = L_1\\cos\\theta_1 = {L1}\\cos {t1}^\\circ = [[L1*cos(t1*pi/180):4]]\\ \\text{m}",
+     "math": "x_e = L_1\\cos\\theta_1 = [[L1]]\\cos [[t1]]^\\circ = [[L1*cos(t1*pi/180):4]]\\ \\text{m}",
      "principle": "x-part of an arrow: length × cos"
     },
     {
-     "math": "\\theta_1+\\theta_2 = {t1}^\\circ + {t2}^\\circ = [[t1+t2]]^\\circ",
+     "math": "\\theta_1+\\theta_2 = [[t1]]^\\circ + [[t2]]^\\circ = [[t1+t2]]^\\circ",
      "principle": "angles add along a chain"
     },
     {
-     "math": "L_2\\cos(\\theta_1+\\theta_2) = {L2}\\cos [[t1+t2]]^\\circ = [[L2*cos((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "math": "L_2\\cos(\\theta_1+\\theta_2) = [[L2]]\\cos [[t1+t2]]^\\circ = [[L2*cos((t1+t2)*pi/180):4]]\\ \\text{m}",
      "principle": "x-part of an arrow"
     },
     {
@@ -190,11 +190,11 @@
    ],
    "solution": [
     {
-     "math": "y_e = L_1\\sin\\theta_1 = {L1}\\sin {t1}^\\circ = [[L1*sin(t1*pi/180):4]]\\ \\text{m}",
+     "math": "y_e = L_1\\sin\\theta_1 = [[L1]]\\sin [[t1]]^\\circ = [[L1*sin(t1*pi/180):4]]\\ \\text{m}",
      "principle": "y-part of an arrow: length × sin"
     },
     {
-     "math": "L_2\\sin(\\theta_1+\\theta_2) = {L2}\\sin [[t1+t2]]^\\circ = [[L2*sin((t1+t2)*pi/180):4]]\\ \\text{m}",
+     "math": "L_2\\sin(\\theta_1+\\theta_2) = [[L2]]\\sin [[t1+t2]]^\\circ = [[L2*sin((t1+t2)*pi/180):4]]\\ \\text{m}",
      "principle": "y-part of an arrow; angles add along a chain"
     },
     {

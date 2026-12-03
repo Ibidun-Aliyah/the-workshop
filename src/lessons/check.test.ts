@@ -41,8 +41,11 @@ describe('generateParams', () => {
 });
 
 describe('fillTemplate', () => {
-  it('fills parameters and expressions, leaving KaTeX braces alone', () => {
-    expect(fillTemplate('\\frac{a}{b} = {F} × [[F*r:2]]', { F: 4, r: 0.25 })).toBe('\\frac{a}{b} = 4 × 1.00');
+  it('fills parameters and expressions in text', () => {
+    expect(fillTemplate('F = {F} N, τ = [[F*r:2]]', { F: 4, r: 0.25 })).toBe('F = 4 N, τ = 1.00');
+  });
+  it('in maths, never touches KaTeX braces — even when a name matches (the \\text{Wh} bug)', () => {
+    expect(fillTemplate('E = [[Wh:0]]\\ \\text{Wh},\\ \\dfrac{P}{V}', { Wh: 1200, P: 150 }, { math: true })).toBe('E = 1200\\ \\text{Wh},\\ \\dfrac{P}{V}');
   });
   it('removes floating-point noise', () => {
     expect(fillTemplate('[[0.1+0.2]]', {})).toBe('0.3');

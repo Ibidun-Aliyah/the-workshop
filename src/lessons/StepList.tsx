@@ -13,7 +13,7 @@ export function StepList({ steps, scope = {} }: { steps: SolutionStep[]; scope?:
       {steps.map((s, i) => (
         <li key={i} className="step">
           <div className="step-math">
-            <Tex math={fillTemplate(s.math, scope)} block />
+            <Tex math={fillTemplate(s.math, scope, { math: true })} block />
             <span className="principle">({s.principle})</span>
           </div>
           {s.note && (

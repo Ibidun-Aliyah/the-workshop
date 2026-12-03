@@ -23,7 +23,9 @@ function FrameCounter({ onFrame }: { onFrame: () => void }) {
 /** Ask for a new frame whenever the angles change (we render on demand). */
 function Invalidate({ deps }: { deps: unknown[] }) {
   const invalidate = useThree((s) => s.invalidate);
-  useEffect(() => invalidate(), [invalidate, ...deps]);
+  useEffect(() => {
+    invalidate();
+  }, [invalidate, ...deps]);
   return null;
 }
 

@@ -108,7 +108,7 @@
    ],
    "solution": [
     {
-     "math": "x = R\\cos\\theta = {R}\\cos{theta}^\\circ = {R} \\times [[cos(theta*pi/180):4]] = [[R*cos(theta*pi/180):4]]\\ \\text{m}",
+     "math": "x = R\\cos\\theta = [[R]]\\cos{theta}^\\circ = [[R]] \\times [[cos(theta*pi/180):4]] = [[R*cos(theta*pi/180):4]]\\ \\text{m}",
      "principle": "adjacent = hypotenuse × cos"
     }
    ],
@@ -151,7 +151,7 @@
    ],
    "solution": [
     {
-     "math": "\\tan\\theta = \\dfrac{y}{x} = \\dfrac{{y}}{{x}} = [[y/x:4]]",
+     "math": "\\tan\\theta = \\dfrac{y}[[x]] = \\dfrac{[[y]]}{[[x]]} = [[y/x:4]]",
      "principle": "tan = opposite / adjacent"
     },
     {
@@ -208,7 +208,7 @@
      "principle": "rotation formula"
     },
     {
-     "math": "y' = {x}\\sin{alpha}^\\circ + {y}\\cos{alpha}^\\circ = [[x*sin(alpha*pi/180):4]] + [[y*cos(alpha*pi/180):4]] = [[x*sin(alpha*pi/180)+y*cos(alpha*pi/180):4]]\\ \\text{m}",
+     "math": "y' = [[x]]\\sin{alpha}^\\circ + [[y]]\\cos{alpha}^\\circ = [[x*sin(alpha*pi/180):4]] + [[y*cos(alpha*pi/180):4]] = [[x*sin(alpha*pi/180)+y*cos(alpha*pi/180):4]]\\ \\text{m}",
      "principle": "substituting the numbers"
     }
    ],

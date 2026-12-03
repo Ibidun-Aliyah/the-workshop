@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { routeParts, useRoute } from './router';
 import { useLearner, useSettings, useStore } from './state/store';
 import { useApplyTheme } from './themes/themes';
@@ -34,6 +34,10 @@ export function App() {
   const route = useRoute();
   useApplyTheme(settings.theme, settings.colorMode);
   useBackfillReviewCards();
+  // Start every page at the top.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [route]);
 
   // Wait until saved data has loaded, so we never show (or save over) a blank state.
   if (!hydrated) return <main className="muted">Loading your workshop…</main>;
@@ -79,7 +83,7 @@ export function App() {
         </a>
         {learner.onboarded && (
           <nav className="nav" aria-label="Main">
-            {NAV.map((n) => (
+            {[...NAV.slice(0, 3), ...(settings.gamification ? [{ path: '/hall', label: 'Badges' }] : []), ...NAV.slice(3)].map((n) => (
               <a
                 key={n.path}
                 href={`#${n.path}`}

@@ -1,17 +1,31 @@
+/**
+ * HOME — tonight's plan on the left, a quiet side rail on the right,
+ * and the Skill Map underneath.
+ */
+import { ArrowRight, BookOpen, Moon, RotateCcw, Shuffle, Wrench } from 'lucide-react';
 import { concepts, scheduleStyles, tracks } from '@/content';
 import { SidekickSays } from '@/components/Volta';
 import { useLearner } from '@/state/store';
 import { SkillMap } from '@/skillmap/SkillMap';
 import { layoutSkillMap, nextLesson } from '@/skillmap/layout';
 import { usePlan } from '@/schedule/usePlan';
-import { ProgressPanel } from '@/gamification/ProgressPanel';
 import type { Block } from '@/schedule/plan';
-
-const BLOCK_ICON: Record<Block['kind'], string> = { review: '🔁', lesson: '📘', project: '🛠️', 'mixed-review': '🔀', rest: '🌙' };
+import { ProgressPanel } from '@/gamification/ProgressPanel';
 
 const DAY = 24 * 60 * 60 * 1000;
+const BLOCK: Record<Block['kind'], { label: string; Icon: typeof BookOpen }> = {
+  review: { label: 'Review', Icon: RotateCcw },
+  lesson: { label: 'Lesson', Icon: BookOpen },
+  project: { label: 'Project', Icon: Wrench },
+  'mixed-review': { label: 'Mixed review', Icon: Shuffle },
+  rest: { label: 'Rest', Icon: Moon },
+};
 
-/** Home. In Phase 1 this becomes the Skill Map with "This week" / "Tonight's plan". */
+function greeting(d = new Date()) {
+  const h = d.getHours();
+  return h < 5 ? 'Late night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+
 export function Home() {
   const learner = useLearner();
   const { settings, courses } = learner;
@@ -24,143 +38,130 @@ export function Home() {
   const placementLeft = tracks.filter(
     (t) => concepts.some((c) => c.track === t.id && c.lessonId) && !learner.progress.placementDone.includes(t.id),
   );
+  const dateLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
-    <div className="stack">
-      <h1>Welcome back, {learner.displayName}</h1>
-      {needsBackup && (
-        <div className="banner">
-          <span>It's been a while since your last backup. It takes 5 seconds and protects your progress.</span>
-          <span className="spacer" />
-          <a className="btn" href="#/settings">
-            Back up now
-          </a>
-        </div>
-      )}
-      {plan ? (
-        <section className="card stack plan">
-          <div>
-            <h2 style={{ margin: 0 }}>{plan.title}</h2>
-            <p className="muted small" style={{ margin: 0 }}>
-              {plan.subtitle} <a href="#/settings">Change style</a>
-            </p>
-          </div>
-          <ol className="plan-blocks">
-            {plan.blocks.map((b, i) => (
-              <li key={i} className={b.done ? 'done' : ''}>
-                <span className="plan-icon" aria-hidden>
-                  {b.done ? '✅' : BLOCK_ICON[b.kind]}
-                </span>
-                <div style={{ flex: 1 }}>
-                  <strong>{b.title}</strong> {b.minutes > 0 && <span className="muted small">· ~{b.minutes} min</span>}
-                  <br />
-                  <span className="muted small">{b.reason}</span>
-                </div>
-                {b.href && !b.done && (
-                  <a className="btn primary-link" href={b.href}>
-                    Go →
-                  </a>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : (
-        next && (
-          <section className="card row">
-            <div style={{ flex: 1 }}>
-              <p className="muted small" style={{ margin: 0 }}>
-                {next.status === 'in-progress' ? 'Pick up where you left off' : 'Up next'}
-              </p>
-              <h2 style={{ margin: 0 }}>{next.concept.title}</h2>
-            </div>
-            <a className="btn primary-link" href={`#/lesson/${next.concept.lessonId}`}>
-              {next.status === 'in-progress' ? 'Continue →' : 'Start →'}
-            </a>
-          </section>
-        )
-      )}
-      <div className="row">
-        {reviewDue > 0 && (
-          <a className="btn" href="#/review">
-            🔁 {reviewDue} review card{reviewDue === 1 ? '' : 's'} due
-          </a>
-        )}
-        {placementLeft.length > 0 && (
-          <a className="btn" href="#/placement">
-            ⏩ Already know some of this? Take the placement check
-          </a>
-        )}
-      </div>
-      {settings.sidekick && (
-        <SidekickSays>
-          {next ? `I'd start with "${next.concept.title}". Tap it on the map or the button above!` : 'You finished every lesson so far! More are on the way.'}
-        </SidekickSays>
-      )}
+    <>
+      <header className="page-head">
+        <span className="eyebrow">{dateLabel}</span>
+        <h1>
+          {greeting()}, {learner.displayName}
+        </h1>
+        {plan && <p className="lede">{plan.subtitle}</p>}
+      </header>
 
-      {settings.gamification && <ProgressPanel />}
-
-      <section className="card">
-        <h2>Skill Map</h2>
-        <p className="muted small">
-          Every concept, with arrows from what you need first. Coloured boxes have lessons; more arrive phase by phase.
-        </p>
-        <SkillMap />
-      </section>
-
-      <div className="grid">
-        <section className="card">
-          <h2>Your schedule style</h2>
-          {style ? (
+      <div className="home-grid">
+        <div className="home-main">
+          {plan ? (
             <>
-              <p>
-                <strong>{style.name}</strong> — {style.tagline}
-              </p>
-              <p className="muted small">{style.description}</p>
+              <div className="section-head">
+                <h2>{plan.title}</h2>
+                <span className="spacer" />
+                <a href="#/settings">Change style</a>
+              </div>
+              <ol className="plan-list">
+                {plan.blocks.map((b, i) => {
+                  const { label, Icon } = BLOCK[b.kind];
+                  const inner = (
+                    <>
+                      <span className="plan-time num">{b.done ? 'Done' : b.minutes > 0 ? `${b.minutes} min` : ''}</span>
+                      <span className="plan-body">
+                        <span className="plan-kind">
+                          <Icon className="icon" aria-hidden /> {label}
+                        </span>
+                        <span className="plan-title">{b.title}</span>
+                        <span className="plan-reason">{b.reason}</span>
+                      </span>
+                      {b.href && !b.done && <ArrowRight className="icon plan-go" aria-hidden />}
+                    </>
+                  );
+                  return (
+                    <li key={i} className={b.done ? 'done' : ''}>
+                      {b.href && !b.done ? <a href={b.href}>{inner}</a> : <div>{inner}</div>}
+                    </li>
+                  );
+                })}
+              </ol>
             </>
           ) : (
-            <p className="muted">
-              No style picked yet. <a href="#/settings">Answer 4 quick questions</a>.
-            </p>
+            next && (
+              <>
+                <div className="section-head">
+                  <h2>{next.status === 'in-progress' ? 'Pick up where you left off' : 'Up next'}</h2>
+                </div>
+                <ol className="plan-list">
+                  <li>
+                    <a href={`#/lesson/${next.concept.lessonId}`}>
+                      <span className="plan-time" />
+                      <span className="plan-body">
+                        <span className="plan-title">{next.concept.title}</span>
+                        <span className="plan-reason">Choose a schedule style in Settings to get a plan for each night.</span>
+                      </span>
+                      <ArrowRight className="icon plan-go" aria-hidden />
+                    </a>
+                  </li>
+                </ol>
+              </>
+            )
           )}
-        </section>
+          <p className="home-links small">
+            {reviewDue > 0 && (
+              <a href="#/review">
+                {reviewDue} review card{reviewDue === 1 ? '' : 's'} due
+              </a>
+            )}
+            {placementLeft.length > 0 && <a href="#/placement">Already know some of this? Take the placement check</a>}
+            <a href="#/studio">Open Math Studio</a>
+          </p>
+        </div>
 
-        <section className="card">
-          <h2>This semester</h2>
-          {courses.length ? (
-            <ul style={{ margin: 0, paddingLeft: 18 }}>
-              {courses.map((c) => (
-                <li key={c.id}>
-                  {c.title} {c.tracks.length > 0 && <span className="muted small">({c.tracks.join(', ')})</span>}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">No courses added.</p>
+        <aside className="rail">
+          {needsBackup && (
+            <div className="rail-block rail-warn">
+              <strong>Back up your progress</strong>
+              <p className="small muted">It's been a week. It takes five seconds.</p>
+              <a href="#/settings">Export a backup</a>
+            </div>
           )}
-        </section>
-
-        <section className="card">
-          <h2>Tracks</h2>
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6 }}>
-            {tracks.map((t) => (
-              <li key={t.id} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: 8, alignItems: 'start' }}>
-                <span className="pill" style={{ background: t.color, color: '#111', borderColor: t.color, textAlign: 'center', padding: '1px 0' }}>
-                  {t.id}
-                </span>
-                <span>
-                  {t.name} <span className="muted small">· from Term {t.startsTerm}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {settings.gamification && <ProgressPanel />}
+          {settings.sidekick && (
+            <SidekickSays>
+              {next ? `I'd start with "${next.concept.title}".` : 'You finished every lesson so far! More are on the way.'}
+            </SidekickSays>
+          )}
+          <div className="rail-block">
+            <span className="eyebrow">This semester</span>
+            {courses.length ? (
+              <ul className="rail-list">
+                {courses.map((c) => (
+                  <li key={c.id}>{c.title}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="small muted">No courses added.</p>
+            )}
+            <a href="#/settings" className="small">
+              Edit courses
+            </a>
+          </div>
+          <div className="rail-block">
+            <span className="eyebrow">Schedule style</span>
+            {style ? <p className="small">{style.name}: {style.tagline.toLowerCase()}.</p> : <p className="small muted">Not chosen yet.</p>}
+            <a href="#/settings" className="small">
+              {style ? 'Change' : 'Answer 4 quick questions'}
+            </a>
+          </div>
+        </aside>
       </div>
 
-      <section className="card">
-        <h2>Coming next (Phase 2)</h2>
-        <p className="muted">The 3D Workshop and your first full build: Project 1, the two-link robot arm that draws a square.</p>
+      <section className="section">
+        <div className="section-head">
+          <h2>Skill Map</h2>
+          <span className="spacer" />
+          <span className="muted small">Arrows point from what you need first</span>
+        </div>
+        <SkillMap />
       </section>
-    </div>
+    </>
   );
 }

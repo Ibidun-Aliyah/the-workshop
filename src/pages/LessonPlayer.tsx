@@ -4,8 +4,9 @@
  *   5 Worked example · 6 Your turn · 7 Real world · 8 Go deeper (videos) · 9 Quick check
  * Your place, your answers and your random numbers are saved as you go.
  */
+import { ExternalLink } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { concepts, loadExplainer, loadLesson } from '@/content';
+import { concepts, loadExplainer, loadLesson, tracks } from '@/content';
 import type { Explainer, Lesson } from '@/content/schema';
 import { emptyLessonProgress, useLearner, useLessonProgress, useStore } from '@/state/store';
 import type { ProblemProgress } from '@/state/types';
@@ -88,15 +89,18 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
   const solved = lesson.yourTurn.filter((p) => progress.problems[p.id]?.solved).length;
   const score = quizScore(lesson.quiz, progress.quiz);
   const Widget = widgets[lesson.widget.component];
+  const trackName = tracks.find((t) => t.id === lesson.track)?.name ?? `Track ${lesson.track}`;
 
   const body = (() => {
     switch (section) {
       case 0:
         return (
           <>
-            <RichText text={lesson.hook} />
+            <div className="hook">
+              <RichText text={lesson.hook} />
+            </div>
             {unmetPrereqs.length > 0 && (
-              <p className="banner small">
+              <p className="note small">
                 Recommended first: {unmetPrereqs.map((c) => c!.title).join(', ')}. You can still carry on.
               </p>
             )}
@@ -115,7 +119,7 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
             </div>
             <div className="play-maths">
               <h3>The maths, step by step</h3>
-              <p className="muted small">Numbers update live as you move the arm. Principles are in (brackets).</p>
+              <p className="muted small">Numbers update live as you play with it. The principle behind each step is in (brackets).</p>
               <StepList steps={lesson.mathSteps} scope={scope} />
             </div>
           </div>
@@ -150,17 +154,17 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
         );
       case 6:
         return (
-          <div className="grid">
-            <div className="card">
-              <h3>🤖 Robotics</h3>
+          <div className="real-world">
+            <div>
+              <span className="eyebrow">Robotics</span>
               <RichText text={lesson.realWorld.robotics} />
             </div>
-            <div className="card">
-              <h3>☀️ Power systems</h3>
+            <div>
+              <span className="eyebrow">Power & energy</span>
               <RichText text={lesson.realWorld.power} />
             </div>
-            <div className="card">
-              <h3>🏁 Motorsport</h3>
+            <div>
+              <span className="eyebrow">Motorsport</span>
               <RichText text={lesson.realWorld.motorsport} />
             </div>
           </div>
@@ -214,14 +218,14 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
   return (
     <div className="lesson">
       <nav className="lesson-nav" aria-label="Lesson sections">
-        <a href="#/" className="small">
-          ← Skill Map
+        <a href="#/" className="small back-link">
+          ← Home
         </a>
         <ol>
           {SECTIONS.map((s, i) => (
             <li key={s}>
               <button aria-current={i === section ? 'step' : undefined} onClick={() => goTo(i)}>
-                <span className="sec-num">{i + 1}</span> {s}
+                <span className="sec-num">{i < section ? '✓' : i + 1}</span> {s}
                 {i === 5 && <span className="muted small"> {solved}/{lesson.yourTurn.length}</span>}
               </button>
             </li>
@@ -229,13 +233,18 @@ function LessonBody({ lesson, explainer }: { lesson: Lesson; explainer?: Explain
         </ol>
       </nav>
       <article className="lesson-main">
-        <p className="muted small" style={{ margin: 0 }}>
-          Track {lesson.track} · Term {lesson.term}
-          {progress.status === 'done' && ' · ✓ completed'}
-        </p>
+        <span className="eyebrow">
+          {trackName} · Term {lesson.term}
+          {progress.status === 'done' && ' · Completed'}
+        </span>
         <h1>{lesson.title}</h1>
+        <div className="lesson-progress" aria-hidden>
+          {SECTIONS.map((_, i) => (
+            <span key={i} className={i < section ? 'past' : i === section ? 'now' : ''} />
+          ))}
+        </div>
         <h2 className="section-title">
-          {section + 1}. {SECTIONS[section]}
+          <span className="num">{String(section + 1).padStart(2, '0')}</span> {SECTIONS[section]}
         </h2>
         <div className="stack">{body}</div>
         <div className="row lesson-footer">
@@ -267,7 +276,7 @@ function GoDeeper({ lesson }: { lesson: Lesson }) {
         const pasted = links[key];
         const href = pasted ?? `https://www.youtube.com/results?search_query=${encodeURIComponent(v.searchQuery)}`;
         return (
-          <div key={key} className="card">
+          <div key={key} className="video-row">
             <div className="row">
               <div style={{ flex: 1 }}>
                 <strong>{v.topic}</strong>
@@ -277,7 +286,7 @@ function GoDeeper({ lesson }: { lesson: Lesson }) {
                 </span>
               </div>
               <a className="btn" href={href} target="_blank" rel="noopener noreferrer">
-                Open ↗
+                Open <ExternalLink className="icon" aria-hidden />
               </a>
               <button onClick={() => (setEditing(editing === i ? null : i), setDraft(pasted ?? ''))}>
                 {pasted ? 'Change link' : 'Paste a link'}

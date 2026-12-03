@@ -69,22 +69,23 @@ export function fmt(v: number, dp?: number): string {
 }
 
 /**
- * Fills a text or KaTeX string:
- *   {name}       → value of a parameter, e.g. {L1} → 0.12
+ * Fills a template.
  *   [[expr]]     → value of any expression, e.g. [[L1*cos(t1*pi/180)]]
  *   [[expr:3]]   → same, rounded to 3 decimal places
- * Unknown names are left as they are, so ordinary KaTeX braces are safe.
+ *   {name}       → value of a parameter — ONLY in plain text (prompts, hints, notes).
+ * In KaTeX maths (`math: true`) braces belong to KaTeX (\text{Wh}, \frac{a}{b}),
+ * so {name} is never touched there: use [[name]] inside equations.
  */
-export function fillTemplate(text: string, scope: Record<string, number>): string {
-  return text
-    .replace(/\[\[(.+?)(?::(\d+))?\]\]/g, (_m, expr: string, dp?: string) => {
-      try {
-        return fmt(evalExpr(expr, scope), dp === undefined ? undefined : Number(dp));
-      } catch {
-        return '⚠ERR';
-      }
-    })
-    .replace(/\{([A-Za-z_]\w*)\}/g, (m, name: string) => (name in scope ? fmt(scope[name]) : m));
+export function fillTemplate(text: string, scope: Record<string, number>, opts: { math?: boolean } = {}): string {
+  const out = text.replace(/\[\[(.+?)(?::(\d+))?\]\]/g, (_m, expr: string, dp?: string) => {
+    try {
+      return fmt(evalExpr(expr, scope), dp === undefined ? undefined : Number(dp));
+    } catch {
+      return '⚠ERR';
+    }
+  });
+  if (opts.math) return out;
+  return out.replace(/\{([A-Za-z_]\w*)\}/g, (m, name: string) => (name in scope ? fmt(scope[name]) : m));
 }
 
 // ---------- Units ----------

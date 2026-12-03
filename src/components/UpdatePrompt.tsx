@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
 /**
@@ -11,9 +12,16 @@ export function UpdatePrompt() {
     updateServiceWorker,
   } = useRegisterSW();
 
+  // "Works offline" is good news, not an alarm: show it briefly, then hide it.
+  useEffect(() => {
+    if (!offlineReady) return;
+    const t = setTimeout(() => setOfflineReady(false), 6000);
+    return () => clearTimeout(t);
+  }, [offlineReady, setOfflineReady]);
+
   if (!offlineReady && !needRefresh) return null;
   return (
-    <div className="banner" role="status" style={{ margin: '12px 20px 0' }}>
+    <div className="toast" role="status">
       {needRefresh ? (
         <>
           <span>A new version of The Workshop is ready.</span>
@@ -25,9 +33,10 @@ export function UpdatePrompt() {
         </>
       ) : (
         <>
-          <span>✓ The Workshop now works offline.</span>
-          <span className="spacer" />
-          <button onClick={() => setOfflineReady(false)}>OK</button>
+          <span>Saved for offline use. The Workshop now works without internet.</span>
+          <button onClick={() => setOfflineReady(false)} aria-label="Close">
+            ✕
+          </button>
         </>
       )}
     </div>

@@ -154,7 +154,7 @@
    ],
    "solution": [
     {
-     "math": "r^2 = {x}^2 + {y}^2 = [[x^2+y^2:5]]\\ \\text{m}^2",
+     "math": "r^2 = [[x]]^2 + [[y]]^2 = [[x^2+y^2:5]]\\ \\text{m}^2",
      "principle": "Pythagoras' theorem"
     },
     {
@@ -284,7 +284,7 @@
      "principle": "angle the forearm adds"
     },
     {
-     "math": "\\varphi = \\operatorname{atan2}({y},\\ {x}) = [[atan2(y,x)*180/pi:2]]^\\circ",
+     "math": "\\varphi = \\operatorname{atan2}([[y]],\\ [[x]]) = [[atan2(y,x)*180/pi:2]]^\\circ",
      "principle": "direction to the target"
     },
     {

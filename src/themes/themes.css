@@ -16,7 +16,7 @@
   --font-head: var(--font-body);
   --font-mono: Consolas, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
   --bg-pattern: none;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.06);
+  --shadow: none;
   --head-weight: 650;
   --head-transform: none;
   --head-spacing: normal;

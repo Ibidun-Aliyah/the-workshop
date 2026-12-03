@@ -41,7 +41,9 @@ export default function BatteryWidget({ props = {}, onValues }: WidgetProps) {
     raf.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf.current);
   }, [running, hours]);
-  useEffect(() => setT(0), [V, Ah, P, dod]);
+  useEffect(() => {
+    setT(0);
+  }, [V, Ah, P, dod]);
 
   useEffect(() => {
     onValues?.({ V, Ah, P, dod, eff, Wh, usable, hours, I, C });
