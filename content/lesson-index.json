@@ -1,0 +1,75 @@
+{
+ "e-batteries": {
+  "minutes": 40,
+  "courses": [
+   "machine-power-drives"
+  ],
+  "quizKey": {
+   "q1": 1,
+   "q2": 2,
+   "q3": 1,
+   "q4": 0
+  }
+ },
+ "e-ohm-power": {
+  "minutes": 35,
+  "courses": [
+   "machine-power-drives",
+   "sensors-actuators"
+  ],
+  "quizKey": {
+   "q1": 2,
+   "q2": 1,
+   "q3": 3,
+   "q4": 0
+  }
+ },
+ "k-fk": {
+  "minutes": 35,
+  "courses": [
+   "industrial-automation"
+  ],
+  "quizKey": {
+   "q1": 0,
+   "q2": 1,
+   "q3": 0,
+   "q4": 0
+  }
+ },
+ "k-ik": {
+  "minutes": 45,
+  "courses": [
+   "industrial-automation"
+  ],
+  "quizKey": {
+   "q1": 0,
+   "q2": 1,
+   "q3": 0,
+   "q4": 0
+  }
+ },
+ "k-torque": {
+  "minutes": 35,
+  "courses": [
+   "machine-power-drives"
+  ],
+  "quizKey": {
+   "q1": 1,
+   "q2": 2,
+   "q3": 1,
+   "q4": 0
+  }
+ },
+ "m-trig-rotation": {
+  "minutes": 35,
+  "courses": [
+   "computer-vision"
+  ],
+  "quizKey": {
+   "q1": 1,
+   "q2": 2,
+   "q3": 3,
+   "q4": 2
+  }
+ }
+}

@@ -82,8 +82,8 @@ export default function MathStudio() {
             className="num"
           />
         </label>
-        <div className="row small">
-          <span className="muted">Examples:</span>
+        <div className="examples small">
+          <span className="muted">Try:</span>
           {EXAMPLES.map((ex) => (
             <button key={ex.label} className="link-btn" onClick={() => (setDraft(ex.text), update({ input: ex.text }))}>
               {ex.label}

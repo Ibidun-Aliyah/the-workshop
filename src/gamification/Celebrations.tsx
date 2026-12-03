@@ -21,6 +21,13 @@ export function Celebrations() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const [confetti, setConfetti] = useState(0);
 
+  // Notices fade away by themselves after 8 s (and can be closed earlier).
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(null), 8000);
+    return () => clearTimeout(t);
+  }, [notice]);
+
   const fresh = earned.filter((b) => !learner.progress.badges.includes(b));
   const levelUp = level.index > learner.progress.levelSeen;
   const key = `${fresh.join(',')}|${level.index}`;

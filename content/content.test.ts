@@ -146,4 +146,11 @@ describe('content', () => {
             expect(st.math, `${f.name} ${p.id}`).not.toMatch(new RegExp(`(?<![\\\\A-Za-z_^])\\{${name}\\}`));
     }
   });
+
+  it('lesson-index.json is up to date (run "npm run index" if this fails)', async () => {
+    // @ts-expect-error plain JS build script
+    const { buildIndex } = await import('../scripts/build-lesson-index.mjs');
+    const current = JSON.parse(readFileSync(join(__dirname, 'lesson-index.json'), 'utf8'));
+    expect(current).toEqual(buildIndex(join(__dirname, 'lessons')));
+  });
 });

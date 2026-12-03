@@ -74,7 +74,8 @@ export const useStore = create<Store>()(
               placedOut: opts.placedOut ?? before.placedOut,
               updatedAt: new Date().toISOString(),
             };
-            return { ...l, progress: { ...l.progress, review, lessons: { ...l.progress.lessons, [lessonId]: lesson } } };
+            const studyDays = l.progress.studyDays.includes(now) ? l.progress.studyDays : [...l.progress.studyDays, now];
+            return { ...l, progress: { ...l.progress, review, studyDays, lessons: { ...l.progress.lessons, [lessonId]: lesson } } };
           }),
         recordReview: (cardId, correct) =>
           patchActive((l) => {

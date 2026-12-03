@@ -12,9 +12,10 @@ describe('XP', () => {
       lessons: {
         'k-fk': { status: 'done', section: 8, updatedAt: '', problems: { a: prob(1), b: prob(3), c: prob(0, 2) }, quiz: { q1: 0, q2: 2 } },
       },
-      review: { x: { box: 2, due: '2026-12-10', lapses: 0 } },
+      review: { x: { box: 2, due: '2026-12-10', lapses: 0, lastReviewed: '2026-12-06' }, y: { box: 2, due: '2026-12-10', lapses: 0 } },
     };
-    // a: 15, b: 15 + 2×5 = 25, c: 0, quiz: q1 right (5), q2 wrong, lesson: 50, review: 2×5 = 10 → 105
+    // a: 15, b: 15 + 2×5 = 25, c: 0, quiz: q1 right (5), q2 wrong, lesson: 50,
+    // review: x reviewed in box 2 → 10; y never reviewed (placement) → 0. Total 105
     expect(computeXp(p, { 'k-fk': { q1: 0, q2: 1 } })).toBe(105);
   });
 

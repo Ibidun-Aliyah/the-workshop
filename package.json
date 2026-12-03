@@ -11,7 +11,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run typecheck && npm run test && npm run build",
-    "size": "node scripts/bundle-size.mjs"
+    "size": "node scripts/bundle-size.mjs",
+    "index": "node scripts/build-lesson-index.mjs",
+    "predev": "npm run index",
+    "prebuild": "npm run index",
+    "pretest": "npm run index"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

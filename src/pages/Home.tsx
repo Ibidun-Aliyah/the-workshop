@@ -105,7 +105,7 @@ export function Home() {
             )
           )}
           <p className="home-links small">
-            {reviewDue > 0 && (
+            {reviewDue > 0 && !plan?.blocks.some((b) => b.kind === 'review' || b.kind === 'mixed-review') && (
               <a href="#/review">
                 {reviewDue} review card{reviewDue === 1 ? '' : 's'} due
               </a>

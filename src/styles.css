@@ -526,3 +526,5 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 .banner { background: none; border: none; border-left: 3px solid var(--accent-2); border-radius: 0; padding: 4px 0 4px 12px; }
 .hook { font-size: 1.15rem; max-width: 62ch; }
 .arm-svg .muted-label { fill: var(--text-muted); }
+.examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 6px; }
+.examples .link-btn { padding: 0; min-height: 0; }

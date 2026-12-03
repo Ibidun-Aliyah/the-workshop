@@ -6,7 +6,8 @@
  *   solved problem ............ 15 XP (+5 per extra number set, up to 3)
  *   correct quick-check answer   5 XP
  *   finished lesson ........... 50 XP (30 if skipped via placement)
- *   review card ............... 5 XP per box it has climbed (stronger memory = more XP)
+ *   review card ............... 5 XP per box it has climbed — only once it has
+ *                               actually been reviewed (stronger memory = more XP)
  */
 import type { Badge } from '@/content/schema';
 import type { Progress } from '@/state/types';
@@ -33,7 +34,7 @@ export function computeXp(p: Progress, quizKey: QuizKey = {}): number {
     for (const [qid, choice] of Object.entries(lp.quiz)) if (key[qid] === choice) xp += 5;
     if (lp.status === 'done') xp += lp.placedOut ? 30 : 50;
   }
-  for (const c of Object.values(p.review)) xp += 5 * c.box;
+  for (const c of Object.values(p.review)) if (c.lastReviewed) xp += 5 * c.box;
   return xp;
 }
 
@@ -61,7 +62,7 @@ export function earnedBadges(badges: Badge[], p: Progress, lessonTracks: Record<
   const comebacks = Object.values(p.lessons)
     .flatMap((l) => Object.values(l.problems))
     .filter((pr) => pr.solved && pr.wrong >= 2).length;
-  const strongCards = Object.values(p.review).filter((c) => c.box >= 2).length;
+  const strongCards = Object.values(p.review).filter((c) => c.box >= 2 && c.lastReviewed).length;
   const tracksDone = new Set(done.map((id) => lessonTracks[id]).filter(Boolean)).size;
 
   return badges
