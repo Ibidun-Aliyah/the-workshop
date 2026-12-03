@@ -41,7 +41,7 @@ describe('backup export/import', () => {
     old.version = 1;
     old.learners[id].progress.lessons = { 'k-fk': { status: 'in-progress', section: 2, updatedAt: 'x' } };
     const fixed = migrate(old);
-    expect(fixed.version).toBe(5);
+    expect(fixed.version).toBe(6);
     expect(fixed.learners[id].progress.review).toEqual({});
     expect(fixed.learners[id].progress.lessons['k-fk']).toMatchObject({ section: 2, problems: {}, quiz: {} });
   });

@@ -17,10 +17,12 @@ import { Hall } from './pages/Hall';
 const LessonPlayer = lazy(() => import('./pages/LessonPlayer'));
 const Review = lazy(() => import('./pages/Review'));
 const Placement = lazy(() => import('./pages/Placement'));
+const MathStudio = lazy(() => import('./pages/MathStudio'));
 
 const NAV = [
   { path: '/', label: 'Home' },
   { path: '/review', label: 'Review' },
+  { path: '/studio', label: 'Math Studio' },
   { path: '/workshop', label: 'Workshop' },
   { path: '/settings', label: 'Settings' },
 ];
@@ -50,6 +52,10 @@ export function App() {
   ) : route === '/placement' ? (
     <Suspense fallback={<p className="muted">Loading…</p>}>
       <Placement />
+    </Suspense>
+  ) : route === '/studio' ? (
+    <Suspense fallback={<p className="muted">Loading…</p>}>
+      <MathStudio />
     </Suspense>
   ) : route === '/hall' ? (
     <Hall />

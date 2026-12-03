@@ -11,7 +11,7 @@ import { DATA_VERSION } from './types';
 
 const APP_TAG = 'the-workshop';
 
-const emptyProgress = (): Learner['progress'] => ({ lessons: {}, xp: 0, badges: [], studyDays: [], videoLinks: {}, review: {}, placementDone: [], levelSeen: 0 });
+const emptyProgress = (): Learner['progress'] => ({ lessons: {}, xp: 0, badges: [], studyDays: [], videoLinks: {}, review: {}, placementDone: [], levelSeen: 0, studio: { input: '', values: {}, scenarios: [] } });
 
 export interface BackupFile {
   app: typeof APP_TAG;
@@ -62,6 +62,7 @@ export function migrate(raw: Record<string, unknown>): AppData {
         lp.quiz ??= {};
       }
     }
+    // v5 → v6: progress gained `studio` (filled by emptyProgress below).
     // v4 → v5: progress gained `levelSeen` (filled by emptyProgress below).
     // v3 → v4: progress gained `review` and `placementDone` (filled by emptyProgress below).
     // v2 → v3: narration became opt-in (the default voices sounded robotic), so switch it off.

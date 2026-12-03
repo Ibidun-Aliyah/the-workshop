@@ -445,3 +445,21 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 .hall-card ul { padding-left: 1.1em; margin: 0 0 10px; }
 .hall-card li { margin-bottom: 6px; }
 .hall-card.locked { background: var(--surface-2); color: var(--text-muted); border-style: dashed; }
+
+/* Math Studio */
+.studio { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.studio textarea { font-family: var(--font-mono); resize: vertical; }
+.studio-lines { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.studio-lines li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.swatch-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.studio-output { display: grid; gap: 24px; min-width: 0; }
+.studio-plot-wrap { display: grid; gap: 8px; position: sticky; top: 64px; background: var(--bg); padding-bottom: 6px; z-index: 1; }
+.studio-plot { width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.pl-grid { stroke: var(--border); stroke-width: 1; }
+.pl-axis { stroke: var(--text-muted); stroke-width: 1.5; }
+.pl-tick { fill: var(--text-muted); font-size: 11px; font-family: var(--font-mono); }
+.pl-marker { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.pl-label { fill: var(--text); font-size: 12px; font-family: var(--font-mono); }
+.link-btn { background: none; border: none; padding: 2px 4px; color: var(--accent); text-decoration: underline; font-weight: 500; }
+.your-turn { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 8px; }
+@media (max-width: 900px) { .studio { grid-template-columns: 1fr; } .studio-plot-wrap { position: static; } }

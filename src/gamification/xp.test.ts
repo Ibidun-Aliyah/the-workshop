@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Progress } from '@/state/types';
 import { computeXp, earnedBadges, gentleStreak, levelFor } from './xp';
 
-const empty: Progress = { lessons: {}, xp: 0, badges: [], studyDays: [], videoLinks: {}, review: {}, placementDone: [], levelSeen: 0 };
+const empty: Progress = { lessons: {}, xp: 0, badges: [], studyDays: [], videoLinks: {}, review: {}, placementDone: [], levelSeen: 0, studio: { input: '', values: {}, scenarios: [] } };
 const prob = (solvedCount: number, wrong = 0) => ({ seed: 1, wrong, solved: solvedCount > 0, revealed: false, solvedCount, lastInput: '' });
 
 describe('XP', () => {

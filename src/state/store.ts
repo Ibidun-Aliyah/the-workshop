@@ -29,6 +29,7 @@ interface Actions {
   markPlacementDone: (track: string) => void;
   /** Remember which badges and level have been celebrated already. */
   markCelebrated: (badges: string[], level: number) => void;
+  updateStudio: (patch: Partial<import('./types').StudioState>) => void;
   /** Save (or clear, with '') a pasted video link. */
   setVideoLink: (key: string, url: string) => void;
   /** Replace everything (used by "Import backup"). */
@@ -100,6 +101,7 @@ export const useStore = create<Store>()(
             ...l,
             progress: { ...l.progress, badges: [...new Set([...l.progress.badges, ...badgeIds])], levelSeen: Math.max(l.progress.levelSeen, level) },
           })),
+        updateStudio: (patch) => patchActive((l) => ({ ...l, progress: { ...l.progress, studio: { ...l.progress.studio, ...patch } } })),
         setVideoLink: (key, url) =>
           patchActive((l) => {
             const videoLinks = { ...l.progress.videoLinks };

@@ -80,6 +80,14 @@ export interface Progress {
   placementDone: string[];
   /** Highest level already celebrated (so each level-up is celebrated once). */
   levelSeen: number;
+  /** Math Studio: what she typed, slider values and saved scenarios. */
+  studio: StudioState;
+}
+
+export interface StudioState {
+  input: string;
+  values: Record<string, number>;
+  scenarios: { name: string; values: Record<string, number> }[];
 }
 
 export interface Learner {
@@ -94,7 +102,7 @@ export interface Learner {
 }
 
 /** Bump this when the saved shape changes, and add a step in migrate() (backup.ts). */
-export const DATA_VERSION = 5;
+export const DATA_VERSION = 6;
 
 export interface AppData {
   version: number;
