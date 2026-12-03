@@ -78,6 +78,8 @@ export interface Progress {
   review: Record<string, CardState>;
   /** Tracks she has taken the placement check for. */
   placementDone: string[];
+  /** Highest level already celebrated (so each level-up is celebrated once). */
+  levelSeen: number;
 }
 
 export interface Learner {
@@ -92,7 +94,7 @@ export interface Learner {
 }
 
 /** Bump this when the saved shape changes, and add a step in migrate() (backup.ts). */
-export const DATA_VERSION = 4;
+export const DATA_VERSION = 5;
 
 export interface AppData {
   version: number;

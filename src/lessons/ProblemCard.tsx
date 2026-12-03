@@ -4,6 +4,9 @@ import type { ProblemProgress } from '@/state/types';
 import { checkAnswer, displayUnit, fillTemplate, generateParams, type CheckResult } from './check';
 import { StepList } from './StepList';
 import { RichText } from './Tex';
+import { useSettings } from '@/state/store';
+import { SidekickSays } from '@/components/Volta';
+import { sidekickLine } from '@/gamification/sidekickLines';
 
 const MAX_TRIES = 3;
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
@@ -38,6 +41,7 @@ export function ProblemCard({ problem, index, progress, onChange, onSolved }: Pr
   const [input, setInput] = useState(p.lastInput);
   const [result, setResult] = useState<CheckResult | null>(null);
   const [confirmShow, setConfirmShow] = useState(false);
+  const { sidekick } = useSettings();
 
   const save = (patch: Partial<ProblemProgress>) => onChange({ ...p, ...patch });
   const hintsShown = Math.min(p.wrong, problem.hints.length);
@@ -100,6 +104,12 @@ export function ProblemCard({ problem, index, progress, onChange, onSolved }: Pr
           <strong>Not quite — that's useful data.</strong> {result.diagnosis ?? ''}{' '}
           {!showSolution && <span className="muted small">Attempt {p.wrong} of {MAX_TRIES} on these numbers.</span>}
         </div>
+      )}
+
+      {sidekick && result && result.status !== 'invalid' && (
+        <SidekickSays mood={p.solved ? 'cheer' : 'thinking'}>
+          {sidekickLine(p.solved ? 'correct' : showSolution ? 'revealed' : 'wrong', p.seed + p.wrong)}
+        </SidekickSays>
       )}
 
       {hintsShown > 0 && !p.solved && (

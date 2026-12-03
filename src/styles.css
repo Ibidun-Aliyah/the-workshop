@@ -422,3 +422,26 @@ a.btn.primary-link { background: var(--accent); color: var(--accent-text); borde
 .plan-blocks li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
 .plan-blocks li.done { opacity: 0.65; }
 .plan-icon { font-size: 1.3rem; }
+
+/* Gamification */
+.progress-panel { display: grid; gap: 12px; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.pp-level { display: flex; gap: 16px; align-items: center; }
+.pp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pp-name { font-family: var(--font-head); font-weight: var(--head-weight); text-transform: var(--head-transform); letter-spacing: var(--head-spacing); font-size: 1.1rem; }
+.meter { height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-top: 6px; }
+.meter span { display: block; height: 100%; background: var(--accent); }
+.pp-streak { display: flex; flex-direction: column; align-items: center; padding-left: 16px; border-left: 1px solid var(--border); }
+.pp-big { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.pp-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { font-size: 0.78rem; padding: 2px 9px; border-radius: var(--radius); border: 1px dashed var(--border); color: var(--text-muted); }
+.badge.earned { border: 1px solid var(--accent); color: var(--text); background: var(--surface-2); }
+.toast { position: fixed; right: 16px; bottom: 16px; z-index: 50; max-width: 380px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius-lg); box-shadow: 0 8px 30px rgb(0 0 0 / 0.2); }
+.toast button { padding: 2px 8px; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti svg { position: absolute; top: -20px; animation: fall 2.4s ease-in forwards; }
+@keyframes fall { to { top: 105%; transform: rotate(540deg); } }
+.hall-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.hall-card { padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.hall-card ul { padding-left: 1.1em; margin: 0 0 10px; }
+.hall-card li { margin-bottom: 6px; }
+.hall-card.locked { background: var(--surface-2); color: var(--text-muted); border-style: dashed; }

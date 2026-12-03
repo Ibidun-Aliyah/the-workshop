@@ -4,6 +4,7 @@ import { useLearner } from '@/state/store';
 import { SkillMap } from '@/skillmap/SkillMap';
 import { layoutSkillMap, nextLesson } from '@/skillmap/layout';
 import { usePlan } from '@/schedule/usePlan';
+import { ProgressPanel } from '@/gamification/ProgressPanel';
 import type { Block } from '@/schedule/plan';
 
 const BLOCK_ICON: Record<Block['kind'], string> = { review: '🔁', lesson: '📘', project: '🛠️', 'mixed-review': '🔀', rest: '🌙' };
@@ -96,6 +97,8 @@ export function Home() {
           {next ? `I'd start with "${next.concept.title}". Tap it on the map or the button above!` : 'You finished every lesson so far! More are on the way.'}
         </SidekickSays>
       )}
+
+      {settings.gamification && <ProgressPanel />}
 
       <section className="card">
         <h2>Skill Map</h2>

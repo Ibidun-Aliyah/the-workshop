@@ -27,6 +27,8 @@ interface Actions {
   /** Add review cards for a finished lesson that has none yet. */
   addCards: (cardIds: string[], box?: number) => void;
   markPlacementDone: (track: string) => void;
+  /** Remember which badges and level have been celebrated already. */
+  markCelebrated: (badges: string[], level: number) => void;
   /** Save (or clear, with '') a pasted video link. */
   setVideoLink: (key: string, url: string) => void;
   /** Replace everything (used by "Import backup"). */
@@ -93,6 +95,11 @@ export const useStore = create<Store>()(
           patchActive((l) =>
             l.progress.placementDone.includes(track) ? l : { ...l, progress: { ...l.progress, placementDone: [...l.progress.placementDone, track] } },
           ),
+        markCelebrated: (badgeIds, level) =>
+          patchActive((l) => ({
+            ...l,
+            progress: { ...l.progress, badges: [...new Set([...l.progress.badges, ...badgeIds])], levelSeen: Math.max(l.progress.levelSeen, level) },
+          })),
         setVideoLink: (key, url) =>
           patchActive((l) => {
             const videoLinks = { ...l.progress.videoLinks };

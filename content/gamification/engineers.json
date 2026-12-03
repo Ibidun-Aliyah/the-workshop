@@ -1,0 +1,121 @@
+[
+  {
+    "id": "grace-alele-williams",
+    "name": "Grace Alele-Williams",
+    "years": "1932–2022",
+    "field": "Mathematics education",
+    "unlockLevel": 0,
+    "facts": [
+      "Nigerian mathematician and educator, widely recognised as the first Nigerian woman to earn a doctorate. She earned her PhD in mathematics education at the University of Chicago in 1963.",
+      "In 1985 she became Vice-Chancellor of the University of Benin, the first woman to lead a Nigerian university."
+    ],
+    "sources": [
+      "University of Benin history pages",
+      "Wikipedia: Grace Alele-Williams (see its cited sources)"
+    ]
+  },
+  {
+    "id": "ada-lovelace",
+    "name": "Ada Lovelace",
+    "years": "1815–1852",
+    "field": "Mathematics & computing",
+    "unlockLevel": 0,
+    "facts": [
+      "English mathematician who, in 1843, published notes on Charles Babbage's proposed Analytical Engine.",
+      "Her notes include a step-by-step method for the engine to compute Bernoulli numbers, often called the first published computer program.",
+      "She saw that such machines might work with more than numbers, for example music."
+    ],
+    "sources": [
+      "Encyclopaedia Britannica: Ada Lovelace",
+      "Computer History Museum: Ada Lovelace"
+    ]
+  },
+  {
+    "id": "katherine-johnson",
+    "name": "Katherine Johnson",
+    "years": "1918–2020",
+    "field": "Mathematics / spaceflight",
+    "unlockLevel": 1,
+    "facts": [
+      "NASA mathematician who calculated trajectories for Alan Shepard's 1961 spaceflight.",
+      "Before John Glenn's 1962 orbital flight, she checked by hand the orbit calculated by NASA's electronic computers.",
+      "She received the US Presidential Medal of Freedom in 2015."
+    ],
+    "sources": [
+      "NASA: Katherine Johnson biography"
+    ]
+  },
+  {
+    "id": "emmy-noether",
+    "name": "Emmy Noether",
+    "years": "1882–1935",
+    "field": "Mathematics & physics",
+    "unlockLevel": 1,
+    "facts": [
+      "German mathematician whose 1918 theorem (Noether's theorem) links symmetries in physics to conservation laws, such as conservation of energy and momentum.",
+      "She made foundational contributions to abstract algebra."
+    ],
+    "sources": [
+      "Encyclopaedia Britannica: Emmy Noether",
+      "MacTutor History of Mathematics: Emmy Noether"
+    ]
+  },
+  {
+    "id": "hedy-lamarr",
+    "name": "Hedy Lamarr",
+    "years": "1914–2000",
+    "field": "Invention / radio",
+    "unlockLevel": 2,
+    "facts": [
+      "Film actress and inventor. With composer George Antheil she patented a frequency-hopping \"secret communication system\" (US patent 2,292,387, granted 1942).",
+      "Frequency hopping is related to the spread-spectrum ideas used in later wireless technology."
+    ],
+    "sources": [
+      "US Patent 2,292,387",
+      "Encyclopaedia Britannica: Hedy Lamarr"
+    ]
+  },
+  {
+    "id": "margaret-hamilton",
+    "name": "Margaret Hamilton",
+    "years": "born 1936",
+    "field": "Software engineering",
+    "unlockLevel": 2,
+    "facts": [
+      "Led the team at the MIT Instrumentation Laboratory that developed the onboard flight software for NASA's Apollo missions.",
+      "She is credited with popularising the term \"software engineering\".",
+      "She received the US Presidential Medal of Freedom in 2016."
+    ],
+    "sources": [
+      "NASA: Margaret Hamilton",
+      "Encyclopaedia Britannica: Margaret Hamilton"
+    ]
+  },
+  {
+    "id": "mae-jemison",
+    "name": "Mae Jemison",
+    "years": "born 1956",
+    "field": "Engineering, medicine & spaceflight",
+    "unlockLevel": 3,
+    "facts": [
+      "Chemical engineer and physician who became the first African American woman in space, aboard Space Shuttle Endeavour (mission STS-47) in 1992."
+    ],
+    "sources": [
+      "NASA: Mae C. Jemison biography"
+    ]
+  },
+  {
+    "id": "leena-gade",
+    "name": "Leena Gade",
+    "field": "Motorsport race engineering",
+    "unlockLevel": 5,
+    "facts": [
+      "British race engineer who, in 2011, became the first woman race engineer to win the Le Mans 24 Hours, with Audi.",
+      "A race engineer is the link between driver, data and car set-up: reading telemetry and deciding changes, which is exactly the Race Engineer level you just reached."
+    ],
+    "sources": [
+      "Wikipedia: Leena Gade (see its cited sources)",
+      "Audi Sport press releases (2011)"
+    ]
+  }
+]

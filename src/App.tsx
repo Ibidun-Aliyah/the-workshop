@@ -10,6 +10,8 @@ import { Onboarding } from './pages/Onboarding';
 import { Settings } from './pages/Settings';
 import { WorkshopPreview } from './pages/WorkshopPreview';
 import { useBackfillReviewCards } from './review/useBackfill';
+import { Celebrations } from './gamification/Celebrations';
+import { Hall } from './pages/Hall';
 
 // Lesson pages pull in KaTeX and mathjs, so they load only when a lesson opens.
 const LessonPlayer = lazy(() => import('./pages/LessonPlayer'));
@@ -49,6 +51,8 @@ export function App() {
     <Suspense fallback={<p className="muted">Loading…</p>}>
       <Placement />
     </Suspense>
+  ) : route === '/hall' ? (
+    <Hall />
   ) : route === '/settings' ? (
     <Settings />
   ) : route === '/workshop' ? (
@@ -84,6 +88,7 @@ export function App() {
         <SaveIndicator />
       </header>
       <UpdatePrompt />
+      {learner.onboarded && <Celebrations />}
       <main id="main">{page}</main>
     </>
   );
